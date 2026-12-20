@@ -120,10 +120,10 @@ export function HomeHero() {
           alt={car.name}
           fetchPriority="high"
         />
-        <div className="om-car-showcase__vehicle-label" aria-live="polite">
+        <div className="om-car-showcase__vehicle-label" aria-live="off">
           <span>FEATURED CAR</span>
-          <strong>{car.name}</strong>
-          <i>{String(activeIndex + 1).padStart(2, "0")} <b>/</b> {cars.length}</i>
+          <strong>{cars[outgoingIndex ?? activeIndex].name}</strong>
+          <i>{String((outgoingIndex ?? activeIndex) + 1).padStart(2, "0")} <b>/</b> {cars.length}</i>
         </div>
         <div className="om-car-showcase__progress" aria-hidden="true"><span key={car.id} /></div>
       </div>
