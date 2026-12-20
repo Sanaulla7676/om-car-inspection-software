@@ -21,7 +21,7 @@ export function SiteNavigation() {
   const [enquiryInView, setEnquiryInView] = useState(false);
 
   useEffect(() => {
-    const targets = Array.from(document.querySelectorAll<HTMLElement>("#car-inquiry, .lux-coaching-enquiry"));
+    const targets = Array.from(document.querySelectorAll<HTMLElement>("#car-inquiry, #vehicle-inquiry, .lux-coaching-enquiry, .booking-form-v2"));
     if (!targets.length || !("IntersectionObserver" in window)) return;
     const visibleTargets = new Set<Element>();
     const observer = new IntersectionObserver((entries) => {
@@ -57,7 +57,7 @@ export function SiteNavigation() {
       <div className="site-scroll-progress" aria-hidden="true"><span id="site-scroll-progress-fill" /></div>
       <header className={"site-header-v2 luxury-header" + (pathname === "/" ? " om-home-glass-header" : "")}>
         <Link href="/" className="site-brand-v2 luxury-brand" aria-label="OMCAR Car Inspection home" onClick={() => setMobileOpen(false)}>
-          <img className="lux-brand-logo-img" src="https://d2ol7oe51mr4n9.cloudfront.net/user_35mtirXTBJzeOp1GtU8b1ixSM0D/a526dc36-b0a0-4787-bbc3-bed064b316c1.png" alt="OMKAR Inspection" width={120} height={46} loading="eager" fetchPriority="high" decoding="async" />
+          <img className="lux-brand-logo-img" src="https://d2ol7oe51mr4n9.cloudfront.net/user_35mtirXTBJzeOp1GtU8b1ixSM0D/a526dc36-b0a0-4787-bbc3-bed064b316c1.png" alt="OMCAR Inspection" width={120} height={46} loading="eager" fetchPriority="high" decoding="async" />
         </Link>
 
         <nav className={"capsule-nav luxury-capsule-nav" + (mobileOpen ? " capsule-nav-open" : "")} aria-label="Main navigation">

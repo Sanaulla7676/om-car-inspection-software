@@ -13,24 +13,6 @@ const REVEAL_TARGETS = [
   ".marketing-index-hero h1",
   ".marketing-faq-shell h2",
   ".om17-home .om17-section-heading",
-  ".om17-home .om17-trust-item",
-  ".om17-home .om17-problem-list article",
-  ".om17-home .om17-pathway-card",
-  ".om17-home .om17-service-card",
-  ".om17-home .om17-benefit-grid > *",
-  ".om17-home .om17-learning-steps > *",
-  ".om17-home .om17-report-preview",
-  ".om17-home .om17-process-grid > *",
-  ".om17-home .om17-testimonial-panel",
-  ".om17-home .om17-case-grid > *",
-  ".om17-home .om17-about-mark",
-  ".om17-home .om17-price-grid > *",
-  ".om17-home .om17-faq-item",
-  ".om17-home .om17-resource-card",
-  ".om17-home .om17-contact-link",
-  ".om17-home .om17-contact-note",
-  ".om17-home .om17-final-copy",
-  ".om17-home .om17-enquiry-form",
   ".pdi-pathway-heading",
   ".road-copy-points > *",
   ".road-copy-cta",
@@ -51,12 +33,12 @@ export function ScrollMotion() {
         entry.target.classList.add("om-scroll-reveal--visible");
         activeObserver.unobserve(entry.target);
       });
-    }, { rootMargin: "0px 0px -7% 0px", threshold: 0.08 });
+    }, { rootMargin: "0px 0px 0px 0px", threshold: 0.01 });
 
     targets.forEach((element) => {
       const siblings = element.parentElement ? Array.from(element.parentElement.children) : [];
       const siblingIndex = siblings.length > 1 ? Math.max(0, siblings.indexOf(element)) : 0;
-      element.style.setProperty("--om-scroll-reveal-delay", Math.min(siblingIndex * 45, 135) + "ms");
+      element.style.setProperty("--om-scroll-reveal-delay", Math.min(siblingIndex * 20, 60) + "ms");
       element.classList.add("om-scroll-reveal");
       if (element.matches("img[data-gsap-image]")) element.classList.add("om-scroll-reveal--image");
       observer.observe(element);

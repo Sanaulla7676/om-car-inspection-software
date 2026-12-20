@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
-import { ArrowDownRight, ArrowRight, CarFront, Footprints, Gauge, ShieldCheck, TriangleAlert } from "lucide-react";
+import { ArrowRight, CarFront, Footprints, Gauge, ShieldCheck, TriangleAlert } from "lucide-react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 
@@ -47,7 +47,7 @@ export function RoadJourney() {
 
     const observer = new IntersectionObserver((entries) => {
       if (entries.some((entry) => entry.isIntersecting)) {
-        entrance.play(0);
+        entrance.timeScale(0.65).play(0);
         observer.disconnect();
       }
     }, { threshold: .16, rootMargin: "0px 0px -8% 0px" });
@@ -96,8 +96,8 @@ export function RoadJourney() {
 
       <div className="road-story-copy">
         <div className="road-copy-inner">
-          <p className="road-copy-eyebrow"><span /> THE INSPECTION JOURNEY</p>
-          <h2 id="road-journey-heading">Slow down at the signs. Look closer before the turn.</h2>
+          
+          <h2 id="road-journey-heading">What to check before buying a car</h2>
           <p>From a new-car handover to a used-car purchase, every stop is a chance to record what you can see, ask what still needs checking and avoid treating a guess as a fact.</p>
           <div className="road-copy-points">
             <span><Gauge size={16} /> A repeatable check sequence</span>
@@ -107,7 +107,7 @@ export function RoadJourney() {
           <Link href="/guides/what-to-check-before-buying-used-car" className="road-copy-cta">Read the buyer checklist <ArrowRight size={16} /></Link>
         </div>
       </div>
-      <div className="road-journey-tail"><ArrowDownRight size={17} /><span>KEEP SCROLLING · THERE IS MORE TO CHECK</span></div>
+      
     </section>
   );
 }

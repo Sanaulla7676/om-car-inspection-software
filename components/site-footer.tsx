@@ -7,7 +7,7 @@ export function SiteFooter() {
       <div className="lux-footer-main">
         <div className="lux-footer-brand">
           <Link href="/" className="lux-footer-logo" aria-label="OMCAR Car Inspection home">
-            <img className="lux-footer-logo-img" src="https://d2ol7oe51mr4n9.cloudfront.net/user_35mtirXTBJzeOp1GtU8b1ixSM0D/a526dc36-b0a0-4787-bbc3-bed064b316c1.png" alt="OMKAR Inspection" width={150} height={58} loading="lazy" decoding="async" />
+            <img className="lux-footer-logo-img" src="https://d2ol7oe51mr4n9.cloudfront.net/user_35mtirXTBJzeOp1GtU8b1ixSM0D/a526dc36-b0a0-4787-bbc3-bed064b316c1.png" alt="OMCAR Inspection" width={150} height={58} loading="lazy" decoding="async" />
           </Link>
           <p>Professional car inspection, structured valuation and evidence-led reporting for clearer decisions.</p>
           <Link className="lux-footer-admin" href="/login"><ShieldCheck size={15} /> Team sign-in <ArrowUpRight size={13} /></Link>
@@ -29,7 +29,7 @@ export function SiteFooter() {
           <Link href="/privacy">Privacy information</Link>
         </div>
         <div className="lux-footer-col lux-footer-contact">
-          <h3>READY TO BEGIN?</h3>
+          <h3>CONTACT</h3>
           <p>Choose a service or ask the team about scope, timing and available booking options.</p>
           <p className="lux-footer-phone">Call: <a href="tel:+918880339999">8880339999</a></p>
           <Link className="lux-footer-contact-cta" href="/book-inspection">Request an inspection <ArrowRight size={14} /></Link>
@@ -37,7 +37,7 @@ export function SiteFooter() {
       </div>
       <div className="lux-footer-bottom">
         <span>© {new Date().getFullYear()} OMCAR Car Inspection</span>
-        <span>Inspect clearly. Decide confidently.</span>
+        
         <Link href="/privacy">Privacy & terms <ArrowUpRight size={12} /></Link>
       </div>
     </footer>

@@ -1427,6 +1427,7 @@ let isPlaying = true;
 let startTime = performance.now();
 let currentTime = 0;
 const DURATION = 15.0;
+const PLAYBACK_RATE = 0.65;
 
 function syncCanvasOrientation() {
   const nextMobile = window.matchMedia("(max-width: 640px)").matches;
@@ -1446,11 +1447,12 @@ let audioObj = null;
 try {
   audioObj = new Audio('soundtrack.wav');
   audioObj.preload = 'auto';
+  audioObj.playbackRate = PLAYBACK_RATE;
 } catch(e) {}
 
 function loop(now) {
   if (isPlaying) {
-    currentTime = (now - startTime) / 1000;
+    currentTime = (now - startTime) / 1000 * PLAYBACK_RATE;
     if (currentTime >= DURATION) {
       currentTime = 0;
       startTime = performance.now();

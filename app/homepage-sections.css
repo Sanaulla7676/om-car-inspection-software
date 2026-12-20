@@ -2479,3 +2479,18 @@ body .om17-home .site-header-v2.luxury-header {
     transform: translateY(clamp(108px, 15vh, 140px)) !important;
   }
 }
+
+/* Public page refinement: scoped to marketing and booking, not inspection software. */
+.booking-page{background:#f5f6f7;color:#161c24}
+.booking-page .booking-submit-v2{background:#202831;color:#fff;box-shadow:none;font-size:14px;min-height:48px}
+.booking-page .booking-intro-v2 h1{font-family:"Bebas Neue",Impact,sans-serif;line-height:1;letter-spacing:0}
+.booking-page .booking-form-v2{min-width:0;border-radius:16px;box-shadow:none}
+.booking-page .booking-fields-v2 label{font-size:14px}
+.booking-page .booking-intro-v2>p:not(.eyebrow){font-size:15px;line-height:1.6}
+.marketing-site .pdi-motion-hero{--pdi-cyan:#c6a66b;--pdi-cyan-light:#e6cf9e}
+.marketing-site .pdi-motion-primary{background:#e6cf9e;border-color:#e6cf9e;color:#161c24!important;box-shadow:none}
+@media(min-width:761px){.marketing-site .pdi-motion-copy{top:24%;width:39%}.marketing-site .pdi-motion-copy h1{font-size:clamp(36px,4.8vw,76px);line-height:.95}.marketing-site .pdi-motion-visual{width:55%;right:0}}
+@media(max-width:760px){.marketing-site .pdi-motion-copy{top:12%;width:87%}.marketing-site .pdi-motion-copy h1{font-size:clamp(32px,9vw,48px);line-height:.95}.marketing-site .pdi-motion-visual{top:48%;bottom:20%}.booking-page .booking-shell-v2{padding-bottom:100px}}
+.om17-home .om17-service-copy h3{font-size:clamp(17px,1.5vw,22px)}
+.om17-home .om17-service-copy>p{font-size:14px;line-height:1.55}
+.om17-home .om17-service-copy .om17-text-link{min-height:44px;align-items:center}

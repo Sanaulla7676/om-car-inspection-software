@@ -111,7 +111,7 @@ export function PdiPathwayHub() {
           autoAlpha: 1,
           scaleX: -1,
           scaleY: 1,
-          duration: index === 0 ? 3.7 : 4.35,
+          duration: index === 0 ? 5.7 : 6.7,
           delay: index === 0 ? 0.6 : 3.2,
           repeat: -1,
           repeatDelay: index === 0 ? 2.7 : 3.3,
@@ -166,10 +166,10 @@ export function PdiPathwayHub() {
       <div className="pdi-pathway-inner">
         <div className="pdi-pathway-heading">
           <div>
-            <p className="pdi-hub-eyebrow"><span /> YOUR NEXT MOVE</p>
-            <h2 id="pdi-pathways-heading">Pick your inspection lane.</h2>
+            
+            <h2 id="pdi-pathways-heading">Car Inspection Services</h2>
           </div>
-          <p>Three clear paths. Start with the car or start learning the method.</p>
+          <p>Choose a car inspection or the six-day training course.</p>
         </div>
 
         <div className="pdi-speedway" aria-hidden="true">
@@ -201,7 +201,7 @@ export function PdiPathwayHub() {
                 </span>
               </div>
               <p className="pdi-pathway-detail">{detail}</p>
-              <span className="pdi-pathway-action">Explore this path <ArrowUpRight size={17} /></span>
+              <span className="pdi-pathway-action">View details <ArrowUpRight size={17} /></span>
             </Link>
           ))}
         </div>
