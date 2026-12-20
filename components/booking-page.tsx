@@ -81,8 +81,8 @@ export function BookingPage({ type }: BookingPageProps) {
       <SiteNavigation />
       <main className="booking-shell-v2">
         <div className="booking-intro-v2" data-reveal>
-          <p className="eyebrow"><span className="eyebrow-live-dot" /> {isClass ? "PRACTICAL TRAINING" : "CAR SERVICES"}</p>
-          <h1>{isClass ? <>Learn to inspect.<span>Build real skill.</span></> : <>Book an inspection.<span>Decide with clarity.</span></>}</h1>
+          
+          <h1>{isClass ? "Book PDI Training" : "Book a Car Inspection"}</h1>
           <p>{isClass ? "Request a place in the six-day hands-on masterclass. Share your preferred batch details and the team can discuss dates, venue and fees before confirmation." : "Tell us about the car and the inspection you need. The team can confirm availability, location, scope and pricing before your booking is final."}</p>
           <div className="booking-benefits-v2">
             <div className="booking-benefit-v2"><span className="booking-benefit-icon-v2"><CheckCircle2 size={17}/></span><div><b>{isClass ? "Practical learning outline" : "Structured inspection"}</b><small>{isClass ? "Guided exercises across six days" : "Visible checks and documented observations"}</small></div></div>
@@ -92,7 +92,7 @@ export function BookingPage({ type }: BookingPageProps) {
           {isClass && <div className="booking-disclaimer-v2"><ShieldCheck size={18}/><p>The course is a learning outline, not a guarantee of job placement, certification or income. Confirm the actual batch details and terms before paying.</p></div>}
         </div>
         <form className="booking-form-v2" onSubmit={submitRequest} data-reveal data-reveal-delay="90">
-          <div className="booking-form-heading-v2"><div><span>REQUEST DETAILS</span><h2>{isClass ? "Masterclass slot request" : "Inspection request"}</h2></div><small>FORM / 01</small></div>
+          <div className="booking-form-heading-v2"><div><h2>{isClass ? "Masterclass slot request" : "Inspection request"}</h2></div></div>
           <div className="booking-fields-v2">
             <label>Full name<input required name="Name" autoComplete="name" maxLength={120} placeholder="Enter your name" /></label>
             <label>Mobile number<input required name="Mobile" inputMode="tel" autoComplete="tel" maxLength={30} placeholder="+91" /></label>
