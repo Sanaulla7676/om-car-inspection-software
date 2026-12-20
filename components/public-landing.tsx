@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import {
-  ArrowDownRight,
   ArrowRight,
   BookOpen,
   Camera,
@@ -176,7 +175,7 @@ export default function PublicLanding() {
         >
           {promoVisible ? (
             <iframe
-              title="OMCAR 15-second car inspection animation"
+              title="OMCAR car inspection animation"
               src="/omcar-promo-animation.html"
               allow="autoplay"
               scrolling="no"
@@ -191,7 +190,7 @@ export default function PublicLanding() {
         {/* 03 / Trust strip: factual service principles, not invented statistics */}
         <section className="om17-trust" aria-label="OMKAR inspection principles">
           <div className="om17-trust-inner">
-            <div className="om17-trust-intro"><span className="om17-kicker">THE OMKAR APPROACH</span><strong>Clear scope. Relevant evidence. Honest limits.</strong></div>
+            <div className="om17-trust-intro"><strong>Clear scope. Relevant evidence. Honest limits.</strong></div>
             <div className="om17-trust-item"><ClipboardCheck size={20} /><span><b>Scope first</b><small>Agree what will be checked</small></span></div>
             <div className="om17-trust-item"><Camera size={20} /><span><b>Evidence-led</b><small>Photos support observations</small></span></div>
             <div className="om17-trust-item"><ShieldCheck size={20} /><span><b>Clear limitations</b><small>Unverified items stay visible</small></span></div>
@@ -202,8 +201,8 @@ export default function PublicLanding() {
         <section className="om17-section om17-problems" aria-labelledby="om17-problems-title">
           <div className="om17-container om17-problem-layout">
             <div className="om17-section-heading">
-              <p className="om17-kicker"><span /> BEFORE YOU MAKE THE DECISION</p>
-              <h2 id="om17-problems-title">A car can look right. The details still matter.</h2>
+              
+              <h2 id="om17-problems-title">Before Buying or Taking Delivery</h2>
               <p>Whether you are accepting a new car or considering a pre-owned one, you need a clear view of what can be observed and what needs another check.</p>
             </div>
             <div className="om17-problem-list">
@@ -218,7 +217,7 @@ export default function PublicLanding() {
         <section className="om17-section om17-services" aria-labelledby="om17-services-title">
           <div className="om17-container">
             <div className="om17-section-heading om17-heading-split">
-              <div><p className="om17-kicker"><span /> SERVICES & LEARNING</p><h2 id="om17-services-title">The right checks for the right moment.</h2></div>
+              <div><h2 id="om17-services-title">Car Inspection Services</h2></div>
               <p>Explore the service that matches your goal. Exact inspection coverage is agreed before the appointment.</p>
             </div>
             <div className="om17-pathway-grid" aria-label="Choose your OMKAR pathway">
@@ -238,11 +237,11 @@ export default function PublicLanding() {
                 <article className="om17-service-card" key={service.number}>
                   <Link href={service.href as any} className="om17-service-image" aria-label={service.link}>
                     <img src={service.image} alt={service.alt} loading="lazy" data-gsap-image />
-                    <span className="om17-image-number">{service.number}</span>
-                    <span className="om17-image-arrow" aria-hidden="true"><ArrowDownRight size={21} /></span>
+                    
+                    
                   </Link>
                   <div className="om17-service-copy">
-                    <p className="om17-card-kicker">{service.label}</p>
+                    
                     <h3>{service.title}</h3>
                     <p>{service.text}</p>
                     <Link href={service.href as any} className="om17-text-link">{service.link} <ArrowRight size={15} /></Link>
@@ -251,7 +250,7 @@ export default function PublicLanding() {
               ))}
             </div>
             <div className="om17-training-outline">
-              <div><p className="om17-kicker"><span /> SIX-DAY PDI LEARNING PATH</p><h3>Learn the sequence, not just the checklist.</h3><p>Training details are confirmed before enrolment. This outline describes the intended learning topics, not a job or income promise.</p></div>
+              <div><h3>Six-Day PDI Training Course</h3><p>Learn the inspection sequence, evidence capture and report writing through guided practice.</p></div>
               <div className="om17-learning-steps">
                 <article><span>DAYS 01–02</span><b>Foundations & exterior</b><p>Inspection order, car identity, panels, paint, glass, lights, tyres and wheels.</p></article>
                 <article><span>DAYS 03–04</span><b>Cabin & accessible systems</b><p>Cabin controls, safe visual observations and diagnostic-code awareness.</p></article>
@@ -267,9 +266,9 @@ export default function PublicLanding() {
         <section className="om17-section om17-benefits" aria-labelledby="om17-benefits-title">
           <div className="om17-container">
             <div className="om17-section-heading">
-              <p className="om17-kicker"><span /> WHY THIS APPROACH MATTERS</p>
-              <h2 id="om17-benefits-title">Useful information is specific, traceable and honest.</h2>
-              <p>OMKAR's stated approach is built around clarity rather than blanket promises. The value is in understanding what was observed and what remains uncertain.</p>
+              
+              <h2 id="om17-benefits-title">What Your Inspection Includes</h2>
+              <p>Understand the condition of the car through documented observations and relevant photographs.</p>
             </div>
             <div className="om17-benefit-grid">
               <article><span><ClipboardCheck size={21} /></span><h3>An agreed scope</h3><p>Know the intended checks before booking, including boundaries and access limitations.</p></article>
@@ -292,8 +291,8 @@ export default function PublicLanding() {
               <div className="om17-report-bottom"><ShieldCheck size={18} /><span>This is a layout illustration, not an actual car report.</span></div>
             </div>
             <div className="om17-section-heading">
-              <p className="om17-kicker"><span /> SEE HOW FINDINGS ARE PRESENTED</p>
-              <h2 id="om17-featured-title">A report should explain, not overwhelm.</h2>
+              
+              <h2 id="om17-featured-title">Sample Inspection Report</h2>
               <p>Review the sample report format to understand how observations, relevant evidence and limitations can be presented together.</p>
               <Link href="/sample-report" className="om17-button om17-button-dark">View sample report <ArrowRight size={16} /></Link>
             </div>
@@ -304,8 +303,8 @@ export default function PublicLanding() {
         <section className="om17-section om17-process" aria-labelledby="om17-process-title">
           <div className="om17-container">
             <div className="om17-section-heading">
-              <p className="om17-kicker"><span /> HOW IT WORKS</p>
-              <h2 id="om17-process-title">Three steps. No booking guesswork.</h2>
+              
+              <h2 id="om17-process-title">How to Book an Inspection</h2>
               <p>A request is not a confirmed appointment. Scope, availability, location and fees must be agreed first.</p>
             </div>
             <div className="om17-process-grid">
@@ -316,24 +315,13 @@ export default function PublicLanding() {
         </section>
 
         {/* 09 / Testimonials: honest status until verified customer permission is available */}
-        <section className="om17-section om17-testimonials" aria-labelledby="om17-testimonials-title">
-          <div className="om17-container om17-testimonial-panel">
-            <div className="om17-section-heading">
-              <p className="om17-kicker"><span /> CUSTOMER FEEDBACK</p>
-              <h2 id="om17-testimonials-title">Trust is earned. Reviews should be real.</h2>
-              <p>Customer reviews will be shown here only when genuine feedback is available and the customer has agreed to its use. We will not invent names, quotations or star ratings.</p>
-              <div className="om17-feedback-status"><ShieldCheck size={18} /><span><b>Verified feedback only</b><small>Ask the team for the current scope and sample report while customer feedback is being gathered.</small></span></div>
-              <Link href="/sample-report" className="om17-text-link">Review the sample report instead <ArrowRight size={15} /></Link>
-            </div>
-            <div className="om17-quote-mark" aria-hidden="true">“</div>
-          </div>
-        </section>
+        
 
         {/* 10 / Case study format: clearly marked illustrative example, never presented as customer evidence */}
         <section className="om17-section om17-case-study" aria-labelledby="om17-case-title">
           <div className="om17-container">
             <div className="om17-section-heading om17-heading-split">
-              <div><p className="om17-kicker"><span /> AN EXAMPLE OF THE METHOD</p><h2 id="om17-case-title">From an observation to a clear next step.</h2></div>
+              <div><h2 id="om17-case-title">From an observation to a clear next step.</h2></div>
               <span className="om17-example-label">ILLUSTRATIVE EXAMPLE · NOT A CUSTOMER CASE</span>
             </div>
             <div className="om17-case-grid">
@@ -350,8 +338,8 @@ export default function PublicLanding() {
           <div className="om17-container om17-about-layout">
             <div className="om17-about-mark"><img src="/car-assets/01_dark_blue_SUV.png" alt="Dark blue SUV representing cars reviewed by OMKAR" loading="lazy" /><span>OM / INSPECTION</span></div>
             <div className="om17-section-heading">
-              <p className="om17-kicker"><span /> ABOUT OMKAR</p>
-              <h2 id="om17-about-title">Built around practical checks, not confident guesses.</h2>
+              
+              <h2 id="om17-about-title">About OMKAR Car Inspection</h2>
               <p>OMKAR brings a process-first approach to car condition reviews: a repeatable checklist, relevant photo evidence, clear findings and an honest record of what still needs verification. The same principles shape the PDI learning roadmap.</p>
               <p>From planning a new-car handover to asking better questions before a used-car purchase, the aim is straightforward: help people make informed decisions with a clearer view of the evidence, the limitations and the next step.</p>
               <div className="om17-about-principles" aria-label="OMKAR approach">
@@ -368,9 +356,9 @@ export default function PublicLanding() {
         <section className="om17-section om17-pricing" aria-labelledby="om17-pricing-title">
           <div className="om17-container">
             <div className="om17-section-heading">
-              <p className="om17-kicker"><span /> PRICING & SCOPE</p>
-              <h2 id="om17-pricing-title">Know the fee before confirming.</h2>
-              <p>We do not display an unverified fixed price here. Request a quote for your car and location; the applicable fee should be confirmed before the booking is finalized.</p>
+              
+              <h2 id="om17-pricing-title">Car Inspection Pricing</h2>
+              <p>Request a quote based on your car, location and inspection requirements.</p>
             </div>
             <div className="om17-price-grid">
               <article><span>01</span><h3>Car and service</h3><p>New-car PDI, pre-owned condition review or a reporting-related request may require different scopes.</p></article>
@@ -385,8 +373,8 @@ export default function PublicLanding() {
         <section className="om17-section om17-faq" aria-labelledby="om17-faq-title">
           <div className="om17-container om17-faq-layout">
             <div className="om17-section-heading">
-              <p className="om17-kicker"><span /> QUESTIONS, ANSWERED</p>
-              <h2 id="om17-faq-title">Before you book.</h2>
+              
+              <h2 id="om17-faq-title">Frequently Asked Questions</h2>
               <p>Still unsure about the service, scope or training? Start with these practical answers, then confirm your specific requirements with the team.</p>
               <Link href="/faq" className="om17-text-link">Visit the full FAQ page <ArrowRight size={15} /></Link>
             </div>
@@ -400,7 +388,7 @@ export default function PublicLanding() {
         <section className="om17-section om17-resources" aria-labelledby="om17-resources-title">
           <div className="om17-container">
             <div className="om17-section-heading om17-heading-split">
-              <div><p className="om17-kicker"><span /> EXPLORE & UNDERSTAND</p><h2 id="om17-resources-title">Useful information before you decide.</h2></div>
+              <div><h2 id="om17-resources-title">Inspection Guides and Resources</h2></div>
               <p>Start with the report format, learn about inspection services or read the common questions before sending a request.</p>
             </div>
             <div className="om17-resource-grid">
@@ -416,7 +404,7 @@ export default function PublicLanding() {
         <section className="om17-section om17-contact" aria-labelledby="om17-contact-title">
           <div className="om17-container om17-contact-layout">
             <div className="om17-section-heading">
-              <p className="om17-kicker"><span /> LOCATION & AVAILABILITY</p>
+              
               <h2 id="om17-contact-title">Tell us where the car is.</h2>
               <p>Inspection coverage and appointment availability must be confirmed for your location. Share the city or area when enquiring; do not assume every location is currently covered.</p>
             </div>
@@ -432,8 +420,8 @@ export default function PublicLanding() {
         <section id="vehicle-inquiry" className="om17-section om17-final" aria-labelledby="om17-final-title">
           <div className="om17-container om17-final-layout">
             <div className="om17-final-copy">
-              <p className="om17-kicker om17-kicker-light"><span /> START WITH THE RIGHT DETAILS</p>
-              <h2 id="om17-final-title">Make your next move with clearer information.</h2>
+              
+              <h2 id="om17-final-title">Book Your Car Inspection</h2>
               <p>Tell us what you need. Your details will be placed into a WhatsApp message so the team can discuss availability, scope and fees with you.</p>
               <div className="om17-final-reassurance"><CheckCircle2 size={18} /><span>No automatic booking confirmation. The team confirms the details first.</span></div>
             </div>
