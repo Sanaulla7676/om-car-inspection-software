@@ -124,9 +124,9 @@ const DEFAULT_PAGE_HERO = {
               </nav>
               <div className="marketing-hero-grid">
                 <div>
-                  <p className="eyebrow eyebrow-on-dark"><span className="eyebrow-live-dot" /> {isGuide ? "INSPECTION LEARNING GUIDE" : isMasterclass ? "PRACTICAL CAR TRAINING" : content.kind === "static" ? "OM CAR INSPECTION" : "CAR INSPECTION SERVICE"}</p>
+                  
                   <h1 className="marketing-hero-title">{content.title}</h1>
-                  <p className="marketing-hero-tagline shiny-heading">{content.tagline}</p>
+                  
                   <p className="marketing-hero-intro">{content.intro}</p>
                   <div className="marketing-hero-actions">
                     <Link href={(content.primaryHref || (isGuide ? "/services/used-car-inspection" : "/book-inspection")) as any} className="site-button-v2 button-bright">{content.primaryLabel || (isGuide ? "Explore inspection services" : "Request an inspection")} <ArrowRight size={15} /></Link>
@@ -164,7 +164,7 @@ const DEFAULT_PAGE_HERO = {
         <section className="marketing-main-section" aria-labelledby="overview-heading">
           <div className="site-container-v2 marketing-two-col">
             <article className="marketing-copy" data-gsap-reveal>
-              <p className="eyebrow"><span className="eyebrow-live-dot" /> {isGuide ? "UNDERSTAND THE DETAILS" : "PURPOSE AND SCOPE"}</p>
+              
               <h2 id="overview-heading">{isGuide ? "What to look for and what it means" : "What this inspection covers"}</h2>
               <p>{content.overview}</p>
               <p>{isGuide ? "When evidence is incomplete, record the question that remains rather than treating an untested item as clear. Seek a qualified or authorised specialist for safety-critical, legal or technical matters beyond the agreed scope." : "The most useful inspection record distinguishes what was directly observed from what is suspected, and highlights items that need confirmation. Availability, price and specific deliverables are confirmed before the booking is final."}</p>
@@ -181,7 +181,7 @@ const DEFAULT_PAGE_HERO = {
 
         <section className="marketing-faq-section" aria-labelledby="common-questions-heading">
           <div className="site-container-v2 marketing-faq-shell">
-            <div data-reveal><p className="eyebrow"><span className="eyebrow-live-dot" /> CLARITY BEFORE ACTION</p><h2 id="common-questions-heading">Before you book<br /><span>know the scope.</span></h2><p>Scope, limitations and next steps should be plain before anyone relies on an inspection result.</p></div>
+            <div data-reveal><h2 id="common-questions-heading">Before you book<br /><span>know the scope.</span></h2><p>Scope, limitations and next steps should be plain before anyone relies on an inspection result.</p></div>
             <div className="faq-list-v2">
               {content.faqs.map((faq, index) => <details key={faq.question} className="faq-item-v2" data-reveal data-reveal-delay={index * 55}><summary><span>{faq.question}</span><i /></summary><div className="faq-answer-v2"><p>{faq.answer}</p></div></details>)}
             </div>
