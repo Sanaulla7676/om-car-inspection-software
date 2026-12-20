@@ -13,17 +13,11 @@ const courseSteps = [
 export function PdiTrainingHeroAnimation() {
   return (
     <section className="pdi-motion-hero" aria-labelledby="pdi-motion-heading">
-      <div className="pdi-motion-topbar">
-        <div className="pdi-motion-brand" aria-label="OMCAR inspection academy">
-          <span className="pdi-motion-brand-mark">OM</span>
-          <span className="pdi-motion-brand-type"><b>OMCAR</b><small>INSPECTION ACADEMY</small></span>
-        </div>
-        <div className="pdi-motion-top-meta"><i /> SIX-DAY PRACTICAL TRAINING <span>·</span> FIELD METHOD 01—06</div>
-      </div>
+      
 
       <div className="pdi-motion-copy">
-        <p className="pdi-motion-kicker"><i /> BUILD REAL INSPECTION SKILLS</p>
-        <h1 id="pdi-motion-heading">INSPECT WITH<br /><em>CONFIDENCE.</em></h1>
+        
+        <h1 id="pdi-motion-heading">SIX-DAY PDI<br /><em>TRAINING COURSE</em></h1>
         <p className="pdi-motion-lead">Learn to assess a vehicle methodically, capture the evidence and explain every finding with clarity.</p>
         <div className="pdi-motion-actions">
           <Link href="/book-masterclass" className="pdi-motion-primary">Enquire about training <ArrowUpRight size={16} /></Link>
@@ -55,11 +49,11 @@ export function PdiTrainingHeroAnimation() {
           loading="eager"
           decoding="async"
         />
-        <span className="pdi-motion-hotspot pdi-motion-hotspot--body"><i /> BODY / PAINT</span>
-        <span className="pdi-motion-hotspot pdi-motion-hotspot--engine"><i /> ENGINE BAY</span>
-        <span className="pdi-motion-hotspot pdi-motion-hotspot--cabin"><i /> CABIN / OBD</span>
-        <span className="pdi-motion-hotspot pdi-motion-hotspot--tyres"><i /> TYRES / WHEELS</span>
-        <span className="pdi-motion-visual-index">OM / PDI 006 <b>LIVE SCAN</b></span>
+        
+        
+        
+        
+        
       </div>
 
       <div className="pdi-motion-course-rail" aria-label="Six-day practical learning sequence">
@@ -71,7 +65,7 @@ export function PdiTrainingHeroAnimation() {
           </div>
         ))}
       </div>
-      <div className="pdi-motion-edge-label">OBSERVE <i /> DOCUMENT <i /> REPORT</div>
+      
     </section>
   );
 }
