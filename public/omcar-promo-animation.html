@@ -545,10 +545,10 @@ function renderScene1(t) {
 
   // headline lines are fitted so the wide capitals never reach the card
   const hMax = 880;
-  drawText("BEFORE YOU DECIDE", tx, 220, font(700, 20), CORAL);
-  drawText("SEE BEYOND", tx, 290, fitFont("SEE BEYOND", 800, 135, hMax, 60), INK);
-  drawText("THE", tx, 435, font(800, 135), INK);
-  drawText("SURFACE.", tx, 580, fitFont("SURFACE.", 800, 135, hMax, 60), CORAL);
+
+  drawText("CAR INSPECTION", tx, 290, fitFont("CAR INSPECTION", 800, 135, hMax, 60), INK);
+  drawText("BEFORE", tx, 435, font(800, 135), INK);
+  drawText("PURCHASE.", tx, 580, fitFont("PURCHASE.", 800, 135, hMax, 60), CORAL);
 
   const pApp = spring(remap(t, 0.25, 0.75), 3.0, 6.5);
   const passX = lerp(W + 400, W * 0.72, pApp);
@@ -688,7 +688,7 @@ function renderScene3(t) {
   if (h1App > 0) {
     ctx.save();
     ctx.globalAlpha = h1App;
-    drawText("LOOK CLOSER.", W / 2, 75, font(600, 36), MUTED, 'center', 'top');
+
     ctx.restore();
   }
 
@@ -1054,11 +1054,7 @@ function renderScene6(t) {
     ctx.globalAlpha = urlApp;
     drawText("8880339999", W / 2, H / 2 + 198, font(700, 24), INK, 'center', 'top');
 
-    const cta = "REQUEST AN INSPECTION";
-    ctx.font = font(800, 22);
-    const ctaW = ctx.measureText(cta).width + 64;
-    drawRRect(W / 2 - ctaW / 2, H / 2 + 250, ctaW, 56, 28, CORAL);
-    drawText(cta, W / 2, H / 2 + 278, font(800, 22), WHITE, 'center', 'middle');
+    
     ctx.restore();
   }
 }
@@ -1078,10 +1074,10 @@ function renderMobileScene1(t) {
   const intro = easeOutExpo(remap(t, 0, .42));
   ctx.save();
   ctx.globalAlpha = intro;
-  drawText("BEFORE YOU DECIDE", W / 2, 185, font(800, 34), CORAL, "center");
-  drawText("SEE BEYOND", W / 2, 285, fitFont("SEE BEYOND", 800, 124, 980, 70), INK, "center");
-  drawText("THE SURFACE.", W / 2, 420, fitFont("THE SURFACE.", 800, 118, 980, 66), CORAL, "center");
-  drawText("Expert-led checks. Clear evidence. Better decisions.", W / 2, 565, fitFont("Expert-led checks. Clear evidence. Better decisions.", 600, 31, 920, 22), MUTED, "center");
+
+  drawText("CAR INSPECTION", W / 2, 285, fitFont("CAR INSPECTION", 800, 124, 980, 70), INK, "center");
+  drawText("BEFORE PURCHASE", W / 2, 420, fitFont("BEFORE PURCHASE", 800, 118, 980, 66), CORAL, "center");
+  drawText("Vehicle checks with photographic evidence.", W / 2, 565, fitFont("Vehicle checks with photographic evidence.", 600, 31, 920, 22), MUTED, "center");
   ctx.restore();
 
   const passIn = spring(remap(t, .2, .85), 3, 6.5);
@@ -1168,7 +1164,7 @@ function renderMobileScene3(t) {
   const titleIn = easeOutExpo(remap(t, 4.15, 4.62));
   ctx.save();
   ctx.globalAlpha = titleIn;
-  drawText("LOOK CLOSER.", W / 2, 105, font(700, 34), MUTED, "center");
+
   drawText("EVERY DETAIL", W / 2, 175, fitFont("EVERY DETAIL", 800, 77, 980, 48), INK, "center");
   drawText("MATTERS.", W / 2, 260, fitFont("MATTERS.", 800, 88, 980, 52), CORAL, "center");
   ctx.restore();
@@ -1378,8 +1374,7 @@ function renderMobileScene6(t) {
   ctx.globalAlpha = infoIn;
   drawText("om-car-inspection-software.vercel.app", W / 2, 1350, fitFont("om-car-inspection-software.vercel.app", 600, 23, 940, 16), MUTED, "center", "middle");
   drawText("8880339999", W / 2, 1420, font(800, 38), INK, "center", "middle");
-  drawRRect(155, 1515, 770, 92, 46, CORAL);
-  drawText("REQUEST AN INSPECTION", W / 2, 1561, fitFont("REQUEST AN INSPECTION", 800, 31, 720, 20), WHITE, "center", "middle");
+
   ctx.restore();
 }
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import Link from "next/link";
+import { Pause, Play } from "lucide-react";
 
 
 type HeroCar = {
@@ -120,7 +121,7 @@ export function HomeHero() {
           alt={car.name}
           fetchPriority="high"
         />
-        <button className="om-car-motion-toggle" type="button" onClick={() => setPaused(value => !value)}>{paused ? "Play animation" : "Pause animation"}</button><div className="om-car-showcase__progress" aria-hidden="true"><span key={car.id} /></div>
+        <button className="om-car-motion-toggle" type="button" aria-label={paused ? "Play car animation" : "Pause car animation"} title={paused ? "Play car animation" : "Pause car animation"} onClick={() => setPaused(value => !value)}>{paused ? <Play size={17} /> : <Pause size={17} />}</button><div className="om-car-showcase__progress" aria-hidden="true"><span key={car.id} /></div>
       </div>
     </section>
   );

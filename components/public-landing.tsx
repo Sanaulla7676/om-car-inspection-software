@@ -164,26 +164,6 @@ export default function PublicLanding() {
         {/* 02 / Hero: the main value proposition and next action */}
         <HomeHero />
 
-        {/* 02A / Full-width OMCAR promo animation, directly after the hero */}
-        <section
-          ref={promoSectionRef}
-          className="om17-promo-animation"
-          aria-label="OMCAR car inspection animation"
-        >
-          {promoVisible ? (
-            <iframe
-              title="OMCAR car inspection animation"
-              src="/omcar-promo-animation.html"
-              allow="autoplay"
-              scrolling="no"
-            />
-          ) : null}
-        </section>
-
-        {/* Animated PDI pathways sit directly beside the hero journey. */}
-        <PdiPathwayHub />
-        <RoadJourney />
-
         {/* 03 / Trust strip: factual service principles, not invented statistics */}
         <section className="om17-trust" aria-label="OMKAR inspection principles">
           <div className="om17-trust-inner">
@@ -273,6 +253,26 @@ export default function PublicLanding() {
             </tbody></table></div>
           </div>
         </section>
+        {/* 02A / Full-width OMCAR promo animation, directly after the hero */}
+        <section
+          ref={promoSectionRef}
+          className="om17-promo-animation"
+          aria-label="OMCAR car inspection animation"
+        >
+          {promoVisible ? (
+            <iframe
+              title="OMCAR car inspection animation"
+              src="/omcar-promo-animation.html"
+              allow="autoplay"
+              scrolling="no"
+            />
+          ) : null}
+        </section>
+
+        {/* Animated PDI pathways sit directly beside the hero journey. */}
+        <PdiPathwayHub />
+        <RoadJourney />
+
         {/* 06 / Benefits and differentiators */}
         <section className="om17-section om17-benefits" aria-labelledby="om17-benefits-title">
           <div className="om17-container">
