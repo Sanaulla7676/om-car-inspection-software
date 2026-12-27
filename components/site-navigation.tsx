@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowRight, Menu, X, Search, UserRound, PhoneCall, MessageCircle } from "lucide-react";
+import { ArrowRight, Menu, X, Search, UserRound, PhoneCall, MessageCircle, Home, CarFront, GraduationCap, CalendarDays } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 
 const links = [
@@ -100,6 +100,17 @@ export function SiteNavigation() {
         </button>
       </header>
 
+      <nav aria-label="Mobile quick navigation" className="om-mobile-tabbar">
+        {[
+          { href: "/", label: "Home", Icon: Home },
+          { href: "/services", label: "Inspect", Icon: CarFront },
+          { href: "/masterclass", label: "Training", Icon: GraduationCap },
+          { href: "/book-inspection", label: "Book", Icon: CalendarDays }
+        ].map(({href,label,Icon}) => {
+          const active = href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
+          return <Link href={href as any} key={href} aria-current={active ? "page" : undefined} className={active ? "is-active" : ""}><span><Icon size={21} strokeWidth={1.8}/></span><small>{label}</small></Link>;
+        })}
+      </nav>
       <div className={"lux-floating-contact" + (enquiryInView ? " is-hidden-for-enquiry" : "")} aria-label="Contact OMCAR Car Inspection">
         <a className="lux-floating-whatsapp" href="https://wa.me/918880339999?text=Hello%20OMCAR%20Car%20Inspection%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat with OMCAR on WhatsApp">
           <MessageCircle size={19} strokeWidth={2.4} />

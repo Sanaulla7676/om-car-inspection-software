@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Camera, CheckCircle2, ClipboardCheck, FileText, ShieldCheck } from "lucide-react";
 import { SiteNavigation } from "@/components/site-navigation";
 import { SiteFooter } from "@/components/site-footer";
+
+export const metadata: Metadata = { title: "Vehicle Inspection Report Sample", description: "Review an illustrative vehicle condition report with photo evidence, vehicle details, status and conclusion.", alternates: { canonical: "/sample-report" } };
 
 const findings = [
   { severity: "MODERATE", title: "Example paint-finish variation", section: "Exterior panels", detail: "A real inspector would record the exact panel, observation, limits of the check and any recommended follow-up." },
@@ -23,6 +26,9 @@ export default function SampleReportPage() {
         </div>
       </section>
 
+      <div className="om-utility-hero"><img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1400&q=85" alt="Report documentation" loading="eager" /></div>
+      <nav className="om-content-toc" aria-label="Table of contents"><h2>On this page</h2><div><a href="#report-reading">Reading the report</a><a href="#sample-report-title">Illustrative report</a></div></nav>
+      <section className="om-reference-section" aria-labelledby="report-reading"><h2 id="report-reading">How to read a vehicle condition report</h2><p>A report starts with the inspected vehicle's identity, inspection date and reference so the observations can be connected to the right car. A photograph of the actual vehicle provides overall context before individual evidence is grouped by area.</p><p>Read the overview and each recorded status, then examine the photos and descriptions of the specific finding. An uninspected area remains unverified rather than being counted as a passed check. Use the evidence, written observations and scope together to interpret the result.</p><p>The illustrative findings below explain a report format only; they are not a customer's vehicle record. For questions about a car you plan to buy or accept, review the <Link href="/services/new-car-pdi">new-car PDI</Link> or <Link href="/services/used-car-inspection">used-car inspection service</Link>.</p><div className="om-table-wrap"><table className="om-information-table"><thead><tr><th>Report section</th><th>Purpose</th></tr></thead><tbody><tr><th scope="row">Vehicle details</th><td>Identity, date and report reference</td></tr><tr><th scope="row">Photographs</th><td>Context and evidence for specific observations</td></tr><tr><th scope="row">Conclusion</th><td>Recorded result and limitations</td></tr></tbody></table></div></section>
       <section className="sample-report-document" aria-labelledby="sample-report-title">
         <div className="sample-report-warning"><ShieldCheck size={16}/> DEMONSTRATION DATA ONLY · NOT A CUSTOMER REPORT</div>
         <header className="sample-report-doc-header">

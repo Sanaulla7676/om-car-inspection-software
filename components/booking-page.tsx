@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ArrowRight, CheckCircle2, Clock3, GraduationCap, ShieldCheck } from "lucide-react";
 import { SiteNavigation } from "@/components/site-navigation";
 import { SiteFooter } from "@/components/site-footer";
@@ -80,10 +81,18 @@ export function BookingPage({ type }: BookingPageProps) {
       <SiteEffects />
       <SiteNavigation />
       <main className="booking-shell-v2">
+        <div className="om-utility-hero om-booking-hero"><img src={isClass ? "https://d2ol7oe51mr4n9.cloudfront.net/user_35mtirXTBJzeOp1GtU8b1ixSM0D/2f1faea6-1140-4625-9abe-5ef915fdea93.png" : "https://d2ol7oe51mr4n9.cloudfront.net/user_35mtirXTBJzeOp1GtU8b1ixSM0D/936fcbb7-1c2c-420f-ab93-c8a897dfb549.png"} alt={isClass ? "Car inspection practical training" : "Vehicle inspection appointment"} fetchPriority="high"/></div>
         <div className="booking-intro-v2" data-reveal>
           
           <h1>{isClass ? "Book PDI Training" : "Book a Car Inspection"}</h1>
           <p>{isClass ? "Request a place in the six-day hands-on masterclass. Share your preferred batch details and the team can discuss dates, venue and fees before confirmation." : "Tell us about the car and the inspection you need. The team can confirm availability, location, scope and pricing before your booking is final."}</p>
+          <nav className="om-content-toc" aria-label="Table of contents"><h2>On this page</h2><div><a href="#booking-prepare">Before requesting</a><a href="#booking-form">Request form</a></div></nav>
+          <section id="booking-prepare" className="om-reference-section"><h2>{isClass ? "Before requesting training" : "Before requesting an inspection"}</h2>
+            <p>{isClass ? "Review the six-day learning outline and consider which practical skills you want to build. Share your current experience so the team can explain the relevant batch and confirm the actual learning arrangements." : "Share the exact vehicle make and model, the area or dealership and the reason for inspection. A new-car PDI and a pre-purchase used-car review address different situations. If you have noticed a particular concern, describe it without guessing at its cause."}</p>
+            <p>{isClass ? "Confirm the actual dates, venue, fees, equipment, trainer details and practical requirements directly. The request is not an enrolled place, and attendance does not guarantee a job or earnings." : "Before considering an appointment confirmed, ask about access, scope, availability, price and report delivery. If a concern requires a specialist assessment or legal ownership check, arrange that separately."}</p>
+            <p>{isClass ? "Choose your preferred batch date below and wait for confirmation from the team." : "Choose your inspection type and preferred date below. If you are unsure, review the service details and explain your question."} <Link href={isClass ? "/masterclass" : "/services"}>{isClass ? "Read the masterclass outline" : "Compare inspection services"}</Link>.</p>
+            <div className="om-table-wrap"><table className="om-information-table"><thead><tr><th>Request detail</th><th>What to share</th></tr></thead><tbody><tr><th scope="row">{isClass ? "Experience" : "Vehicle"}</th><td>{isClass ? "Current skill level and learning goals" : "Make, model, year and reason for inspection"}</td></tr><tr><th scope="row">Timing</th><td>Preferred date for the team to review</td></tr><tr><th scope="row">Confirmation</th><td>Team confirms availability, terms and fees</td></tr></tbody></table></div>
+          </section>
           <div className="booking-benefits-v2">
             <div className="booking-benefit-v2"><span className="booking-benefit-icon-v2"><CheckCircle2 size={17}/></span><div><b>{isClass ? "Practical learning outline" : "Structured inspection"}</b><small>{isClass ? "Guided exercises across six days" : "Visible checks and documented observations"}</small></div></div>
             <div className="booking-benefit-v2"><span className="booking-benefit-icon-v2"><Clock3 size={17}/></span><div><b>Request first, confirmation next</b><small>Your request is saved. The team must still confirm availability.</small></div></div>
@@ -91,7 +100,7 @@ export function BookingPage({ type }: BookingPageProps) {
           </div>
           {isClass && <div className="booking-disclaimer-v2"><ShieldCheck size={18}/><p>The course is a learning outline, not a guarantee of job placement, certification or income. Confirm the actual batch details and terms before paying.</p></div>}
         </div>
-        <form className="booking-form-v2" onSubmit={submitRequest} data-reveal data-reveal-delay="90">
+        <form id="booking-form" className="booking-form-v2" onSubmit={submitRequest} data-reveal data-reveal-delay="90">
           <div className="booking-form-heading-v2"><div><h2>{isClass ? "Masterclass slot request" : "Inspection request"}</h2></div></div>
           <div className="booking-fields-v2">
             <label>Full name<input required name="Name" autoComplete="name" maxLength={120} placeholder="Enter your name" /></label>

@@ -166,6 +166,7 @@ export default function PublicLanding() {
       <main>
         {/* 02 / Hero: the main value proposition and next action */}
         <HomeHero />
+        <nav className="om-content-toc om-home-toc om17-container" aria-label="Table of contents"><h2>On this page</h2><div><a href="#om17-services-title">Inspection services</a><a href="#om-home-inspection-table">Compare inspections</a><a href="#om17-process-title">Process</a><a href="#om17-pricing-title">Pricing</a><a href="#om17-faq-title">FAQs</a><a href="#vehicle-inquiry">Book</a></div></nav>
 
         {/* 02A / Full-width OMCAR promo animation, directly after the hero */}
         <section
@@ -262,6 +263,20 @@ export default function PublicLanding() {
           </div>
         </section>
 
+        <section className="om17-section om-reference-section" aria-labelledby="om-home-inspection-table">
+          <div className="om17-container">
+            <h2 id="om-home-inspection-table">Car inspection services in Bengaluru: which one fits?</h2>
+            <p>Taking delivery of a new vehicle, considering a used car or documenting the condition of a vehicle requires different information. Book the right inspection for your decision, share the exact vehicle details and agree the accessible checks before the visit. New-car PDI focuses on the handover; a pre-purchase inspection helps you examine the condition evidence before a used-car purchase.</p>
+            <p>OMCAR's report workflow separates actual vehicle photographs, overall details, recorded findings and areas that remain uninspected. Review the section-by-section evidence and clarify concerns that need specialist assessment. A report describes the condition observed within the agreed scope, rather than certifying every hidden component or establishing complete vehicle history.</p>
+            <p>For a Bengaluru enquiry, send the location or dealership, vehicle make and model, preferred timing and any concerns. Ask for the applicable scope, price and availability before confirming. If you are interested in becoming an inspector, the six-day practical training outline explains a separate learning pathway focused on safe checks, evidence capture and readable reporting.</p>
+            <div className="om-table-wrap"><table className="om-information-table"><thead><tr><th>Inspection option</th><th>Best suited to</th></tr></thead><tbody>
+              <tr><th scope="row"><Link href="/services/new-car-pdi">New car PDI</Link></th><td>Visible condition and handover checks before delivery.</td></tr>
+              <tr><th scope="row"><Link href="/services/used-car-inspection">Used-car inspection</Link></th><td>Understanding observed condition before a purchase.</td></tr>
+              <tr><th scope="row"><Link href="/services/inspection-report">Inspection report</Link></th><td>Vehicle-specific findings and supporting evidence.</td></tr>
+              <tr><th scope="row"><Link href="/masterclass">Six-day PDI training</Link></th><td>Learning the inspection process and report writing.</td></tr>
+            </tbody></table></div>
+          </div>
+        </section>
         {/* 06 / Benefits and differentiators */}
         <section className="om17-section om17-benefits" aria-labelledby="om17-benefits-title">
           <div className="om17-container">

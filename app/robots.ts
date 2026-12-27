@@ -17,7 +17,12 @@ export default function robots(): MetadataRoute.Robots {
         "/vehicles",
         "/customers",
         "/inspectors",
-        "/settings"
+        "/settings",
+        "/software",
+        "/report/",
+        "/verify/",
+        "/faults",
+        "/requests"
       ]
     }],
     sitemap: "https://om-car-inspection-software.vercel.app/sitemap.xml",

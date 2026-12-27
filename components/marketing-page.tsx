@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ChevronRight, ShieldCheck } from "lucide-react";
 import type { MarketingPageContent } from "@/lib/marketing-content";
 import { servicePages, guidePages } from "@/lib/marketing-content";
+import { editorial, guideEditorial } from "@/lib/marketing-editorial";
 import { SiteNavigation } from "@/components/site-navigation";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteEffects } from "@/components/site-effects";
@@ -22,6 +23,20 @@ const trainingDays = [
 export function MarketingPage({ content }: { content: MarketingPageContent }) {
   const isGuide = content.kind === "guide";
   const isMasterclass = content.slug === "masterclass";
+  const extra = editorial[content.slug];
+  const guideExtra = guideEditorial[content.slug];
+  const paragraphs = extra ? [extra.read, extra.action] : guideExtra ?? [];
+  const isStatic = content.kind === "static";
+  const actionLabel = isMasterclass ? "Training enquiry" : isGuide ? "Ask about an inspection" : "Request an inspection";
+  const primaryPath = content.primaryHref || "/book-inspection";
+  const toc = [
+    ...(isMasterclass ? [{ id: "masterclass-schedule-heading", label: "Six-day programme" }] : []),
+    { id: "overview-heading", label: isGuide ? "Overview" : "Scope and approach" },
+    { id: "inspection-checklist-heading", label: "Checklist" },
+    { id: "inspection-reference-heading", label: "What to record" },
+    { id: "common-questions-heading", label: "FAQs" },
+    { id: "related-inspections-heading", label: "Related pages" }
+  ];
   const nearby = isGuide
     ? guidePages.filter((page) => page.slug !== content.slug).slice(0, 3)
     : servicePages.filter((page) => page.slug !== content.slug).slice(0, 3);
@@ -84,7 +99,7 @@ const DEFAULT_PAGE_HERO = {
   const heroImageLabel = pageHero.label;
   const breadcrumbs = [
     { label: "Home", href: "/" },
-    { label: isGuide ? "Guides" : (content.kind === "static" ? "Explore" : "Services"), href: isGuide ? "/guides" : (content.kind === "static" ? "/" : "/services") },
+    ...(isStatic ? [] : [{ label: isGuide ? "Guides" : "Services", href: isGuide ? "/guides" : "/services" }]),
     { label: content.title, href: isGuide ? "/guides/" + content.slug : (content.slug === "masterclass" ? "/masterclass" : (content.kind === "static" ? "/" + content.slug : "/services/" + content.slug)) }
   ];
   const canonicalPath = isGuide ? "/guides/" + content.slug : (content.slug === "masterclass" ? "/masterclass" : (content.kind === "static" ? "/" + content.slug : "/services/" + content.slug));
@@ -98,6 +113,10 @@ const DEFAULT_PAGE_HERO = {
     publisher: { "@type": "Organization", name: "OM Car Inspection", url: "https://om-car-inspection-software.vercel.app" },
     mainEntityOfPage: { "@type": "WebPage", "@id": "https://om-car-inspection-software.vercel.app" + canonicalPath }
   };
+  const breadcrumbSchema = {
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: breadcrumbs.filter((crumb, index, list) => index === list.length - 1 || crumb.href !== list[index + 1]?.href).map((crumb, index) => ({ "@type": "ListItem", position: index + 1, name: crumb.label, item: "https://om-car-inspection-software.vercel.app" + crumb.href }))
+  };
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -109,13 +128,13 @@ const DEFAULT_PAGE_HERO = {
   };
 
   return (
-    <div className="marketing-site page-fade-in">
+    <div className="marketing-site page-fade-in om-detail-page">
       <SiteEffects />
       <ScrollMotion />
       <SiteNavigation />
       <main>
         {isMasterclass ? (
-          <PdiTrainingHeroAnimation />
+          <><div className="om-mobile-masterclass-image"><img src={heroImage} alt={pageHero.alt} fetchPriority="high" /></div><PdiTrainingHeroAnimation /></>
         ) : (
           <section className="marketing-hero">
             <div className="marketing-hero-content">
@@ -151,6 +170,11 @@ const DEFAULT_PAGE_HERO = {
           </section>
         )}
 
+        <nav className="om-content-toc site-container-v2" aria-label="Table of contents">
+          <h2>On this page</h2>
+          <div>{toc.map((item) => <a key={item.id} href={"#" + item.id}>{item.label}</a>)}</div>
+        </nav>
+
         {isMasterclass && <section className="marketing-main-section" aria-labelledby="masterclass-schedule-heading">
           <div className="site-container-v2">
             <div className="marketing-section-heading" data-gsap-reveal><h2 id="masterclass-schedule-heading">The six-day learning path</h2><p>Confirm actual batch dates, fees, venue, equipment and delivery details before enrolling.</p></div>
@@ -166,16 +190,35 @@ const DEFAULT_PAGE_HERO = {
             <article className="marketing-copy" data-gsap-reveal>
               
               <h2 id="overview-heading">{isGuide ? "What to look for and what it means" : "What this inspection covers"}</h2>
+              {isMasterclass && <p>{content.intro}</p>}
               <p>{content.overview}</p>
-              <p>{isGuide ? "When evidence is incomplete, record the question that remains rather than treating an untested item as clear. Seek a qualified or authorised specialist for safety-critical, legal or technical matters beyond the agreed scope." : "The most useful inspection record distinguishes what was directly observed from what is suspected, and highlights items that need confirmation. Availability, price and specific deliverables are confirmed before the booking is final."}</p>
+              {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+              <p className="om-inline-links">Related: <Link href="/services/new-car-pdi">New car PDI</Link> · <Link href="/services/used-car-inspection">Used car inspection</Link> · <Link href="/sample-report">Report format</Link></p>
               <Link href={(isGuide ? (content.primaryHref || "/services") : "/book-inspection") as any} className="text-link-v2">{isGuide ? "Explore the relevant service" : "Discuss this service"} <ArrowRight size={14} /></Link>
             </article>
             <aside className="marketing-check-panel site-spotlight" data-gsap-reveal>
-              <h3>{isGuide ? "Checklist to keep in mind" : "What a structured review may cover"}</h3>
+              <h3 id="inspection-checklist-heading">{isGuide ? "Checklist to keep in mind" : "What a structured review may cover"}</h3>
               <ul className="marketing-check-list">
-                {content.checks.map((check, index) => <li key={check}><span>{String(index + 1).padStart(2, "0")}</span><div>{check}</div></li>)}
+                {content.checks.map((check) => <li key={check}><span aria-hidden="true">•</span><div>{check}</div></li>)}
               </ul>
             </aside>
+          </div>
+        </section>
+
+        <section className="marketing-main-section om-reference-section" aria-labelledby="inspection-reference-heading">
+          <div className="site-container-v2">
+            <h2 id="inspection-reference-heading">{isMasterclass ? "Training and enrolment reference" : "Inspection reference"}</h2>
+            <div className="om-table-wrap">
+              <table className="om-information-table">
+                <thead><tr><th scope="col">Item</th><th scope="col">What it means for you</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">{isMasterclass ? "Learning focus" : "Purpose"}</th><td>{content.tagline}</td></tr>
+                  <tr><th scope="row">{isGuide ? "Key evidence" : "Evidence and records"}</th><td>{extra?.evidence || content.checks.slice(0, 2).join("; ")}</td></tr>
+                  <tr><th scope="row">Follow-up</th><td>{extra?.followup || content.faqs[0]?.answer || "Confirm unresolved concerns with the appropriate specialist."}</td></tr>
+                  <tr><th scope="row">Next step</th><td><Link href={primaryPath as any}>{content.primaryLabel || actionLabel}</Link></td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
 
@@ -190,7 +233,7 @@ const DEFAULT_PAGE_HERO = {
 
         {nearby.length > 0 && <section className="marketing-main-section marketing-related-section">
           <div className="site-container-v2">
-            <div className="marketing-section-heading" data-reveal><h2>{isGuide ? "Related learning guides" : "Other ways we can help"}</h2><p>{isGuide ? "Continue learning with closely related topics." : "Explore related inspection services and reporting options."}</p></div>
+            <div className="marketing-section-heading" data-reveal><h2 id="related-inspections-heading">{isGuide ? "Related learning guides" : "Other ways we can help"}</h2><p>{isGuide ? "Continue learning with closely related topics." : "Explore related inspection services and reporting options."}</p></div>
             <div className="related-card-grid">
               {nearby.map((page, index) => <Link key={page.slug} href={((isGuide ? "/guides/" : "/services/") + page.slug) as any} className="related-card" data-reveal data-reveal-delay={index * 55}><span>{isGuide ? "LEARNING GUIDE" : "INSPECTION SERVICE"}</span><h3>{page.title}</h3><p>{page.tagline}</p><ArrowRight size={16} /></Link>)}
             </div>
@@ -208,6 +251,7 @@ const DEFAULT_PAGE_HERO = {
       <SiteFooter />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
     </div>
   );
 }

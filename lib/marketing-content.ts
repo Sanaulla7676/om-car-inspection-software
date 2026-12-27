@@ -18,7 +18,7 @@ export type MarketingPageContent = {
 export const servicePages: MarketingPageContent[] = [
   {
     slug: "used-car-inspection", kind: "service", title: "Used-Car Inspection",
-    metaTitle: "Used-Car Inspection Before You Buy",
+    metaTitle: "Used Car Inspection in Bengaluru | Pre-Purchase Checks",
     metaDescription: "Arrange a structured used-car inspection covering visible condition, car identity, tyres, cabin, engine-bay observations and evidence-led reporting.",
     tagline: "See the car clearly before you commit.",
     intro: "Buying a pre-owned car is easier when the decision is based on documented observations instead of a quick walk-around or a seller's assurances.",
@@ -33,7 +33,7 @@ export const servicePages: MarketingPageContent[] = [
   },
   {
     slug: "new-car-pdi", kind: "service", title: "New-Car Pre-Delivery Inspection",
-    metaTitle: "New-Car PDI Checklist and Inspection",
+    metaTitle: "New Car PDI in Bengaluru | Pre-Delivery Inspection",
     metaDescription: "Request a new-car pre-delivery inspection to review visible fit and finish, tyres, lights, cabin functions, accessories and handover details before delivery.",
     tagline: "A calmer handover starts before delivery.",
     intro: "A new car should be checked carefully before handover. A pre-delivery inspection helps organise visible condition checks and questions to raise with the dealership while the delivery process is still underway.",
@@ -48,7 +48,7 @@ export const servicePages: MarketingPageContent[] = [
   },
   {
     slug: "used-car-pdi", kind: "service", title: "Used-Car PDI",
-    metaTitle: "Used-Car PDI and Condition Checks",
+    metaTitle: "Used Car PDI in Bengaluru | Handover Condition Checks",
     metaDescription: "Plan a used-car PDI with structured checks for body condition, cabin wear, tyres, warning lamps, visible engine-bay concerns and records provided.",
     tagline: "A repeatable check for a previously owned car.",
     intro: "Used-car PDI is useful when a car is being handed over after sale, refurbishment, exchange or preparation by a dealer. It creates a consistent record of the condition observed at handover.",
@@ -63,7 +63,7 @@ export const servicePages: MarketingPageContent[] = [
   },
   {
     slug: "pre-purchase-inspection", kind: "service", title: "Pre-Purchase Car Inspection",
-    metaTitle: "Pre-Purchase Car Inspection for Buyers",
+    metaTitle: "Pre-Purchase Car Inspection in Bengaluru",
     metaDescription: "Get a structured pre-purchase car inspection before making an offer. Review visible condition, road-test observations, records supplied and next-step questions.",
     tagline: "Make the next decision with better evidence.",
     intro: "A pre-purchase inspection gives prospective buyers a structured view of the car before they finalise a purchase. It helps separate observed facts from questions that still need an answer.",
@@ -78,7 +78,7 @@ export const servicePages: MarketingPageContent[] = [
   },
   {
     slug: "car-diagnostics", kind: "service", title: "Car Diagnostics and Warning Checks",
-    metaTitle: "Car Diagnostics and Warning-Light Checks",
+    metaTitle: "Car Diagnostics & Warning-Light Checks in Bengaluru",
     metaDescription: "Arrange a car assessment for warning-light observations and diagnostic-code review, with clear notes on what was checked and what needs workshop diagnosis.",
     tagline: "Read the warning. Investigate the cause.",
     intro: "Warning lamps and stored diagnostic codes are clues, not complete diagnoses. A useful assessment records the symptoms and codes available, then identifies what requires a qualified workshop to investigate further.",
@@ -681,7 +681,7 @@ export const guidePages: MarketingPageContent[] = [
 export const masterclassContent: MarketingPageContent = {
   slug: "masterclass", kind: "service",
   title: "Six-Day Practical Car Inspection Masterclass",
-  metaTitle: "6-Day Practical Car Inspection Masterclass",
+  metaTitle: "Six-Day Car PDI Training in Bengaluru | Practical Masterclass",
   metaDescription: "Explore six-day practical PDI training covering car checks, evidence capture, report writing and the fundamentals of offering an inspection service.",
   tagline: "Learn the method. Practise the checks. Write what the evidence supports.",
   intro: "A practical introduction to car inspection for aspiring inspectors who want to build foundational skills through structured checks, supervised practice, evidence capture and customer-ready reporting.",

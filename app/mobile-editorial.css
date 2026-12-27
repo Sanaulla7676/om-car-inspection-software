@@ -1,0 +1,130 @@
+/* Shared content blocks are informational; the existing desktop UI and animation styles remain untouched. */
+.om-content-toc{margin:28px auto 0;scroll-margin-top:100px}
+.om-content-toc h2{font-size:16px;font-weight:650;letter-spacing:-.025em;margin:0 0 10px}
+.om-content-toc>div{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.om-content-toc a{display:inline-flex;align-items:center;padding:9px 13px;border:1px solid #d8dde1;border-radius:99px;text-decoration:none;font-size:13px;font-weight:600;color:#23323c;background:#fff;transition:color .2s,background .2s,transform .2s}
+.om-content-toc a:hover,.om-content-toc a:focus-visible{background:#23323c;color:white}
+.om-reference-section{scroll-margin-top:100px}
+.om-reference-section h2{font-size:clamp(25px,3vw,38px);letter-spacing:-.04em;font-weight:700;margin:0 0 18px}
+.om-reference-section p{max-width:82ch;font-size:15px;line-height:1.75;margin:0 0 16px}
+.om-table-wrap{max-width:100%;overflow-x:auto;border:1px solid #d8dee2;border-radius:12px;margin:18px 0}
+.om-information-table{width:100%;border-collapse:collapse;color:#192a35;background:#fff;text-align:left;table-layout:fixed;font-size:14px;line-height:1.5}
+.om-information-table thead th{background:#172b3d;color:#fff;padding:13px 16px;text-align:left;font-weight:650}
+.om-information-table tbody th,.om-information-table tbody td{padding:13px 16px;border-bottom:1px solid #e3e8ed;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.om-information-table tbody th{font-weight:650;width:38%;background:#f7f9fa}
+.om-information-table tbody tr:last-child>*{border-bottom:0}
+.om-information-table a,.om-inline-links a{color:#12607a;text-decoration:underline;text-underline-offset:3px}
+.om-mobile-tabbar,.om-mobile-masterclass-image{display:none}
+.om-utility-hero{width:100%;margin:20px 0;border-radius:18px;overflow:hidden}
+.om-utility-hero img{display:block;width:100%;max-height:360px;object-fit:cover}
+.om-detail-page [id],.om17-home [id],.om-index-page [id]{scroll-margin-top:100px}
+@media(max-width:767px){
+ :root{--om-mobile-surface:#f3f5f4;--om-mobile-ink:#17262c;--om-mobile-accent:#253d3d;--om-mobile-brand:#e8bd50}
+ .marketing-site,.booking-page{font-family:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;background:var(--om-mobile-surface)!important;color:var(--om-mobile-ink);min-width:0;max-width:100%;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ .marketing-site h1,.marketing-site h2,.marketing-site h3,.marketing-site h4,.marketing-site p,.marketing-site button,.marketing-site input,.marketing-site select,.marketing-site textarea,.marketing-site a,.booking-page h1,.booking-page h2,.booking-page p,.booking-page button,.booking-page input,.booking-page textarea,.booking-page select{font-family:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+ .marketing-site .site-header-v2,.booking-page .site-header-v2{height:64px!important;min-height:64px!important;max-width:100%!important;width:100%!important;padding:9px 16px!important;border-radius:0!important;left:0!important;right:0!important;top:0!important;transform:none!important;background:rgba(247,249,248,.96)!important;backdrop-filter:blur(18px);border-bottom:1px solid #dce3e1!important;box-shadow:none!important;z-index:90!important;color:#17262c!important}
+ .marketing-site .lux-brand-logo-img,.booking-page .lux-brand-logo-img{width:110px!important;height:auto!important;max-height:46px!important;object-fit:contain!important}
+ .marketing-site .site-mobile-toggle,.booking-page .site-mobile-toggle{background:#fff!important;color:#20342f!important;border:1px solid #dae1de!important;border-radius:50%!important;width:42px!important;height:42px!important;display:grid!important;place-items:center!important}
+ .marketing-site .luxury-capsule-nav.capsule-nav-open,.booking-page .luxury-capsule-nav.capsule-nav-open{position:fixed!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;top:64px!important;left:12px!important;right:12px!important;width:auto!important;max-height:calc(100dvh - 150px)!important;overflow:auto!important;background:#fff!important;border:1px solid #dce3e1!important;padding:14px!important;border-radius:20px!important;transform:none!important;box-shadow:0 18px 50px #17262c24!important;animation:om-mobile-sheet .25s cubic-bezier(.2,.8,.2,1) both}
+ .marketing-site .capsule-nav-open .capsule-nav-link,.booking-page .capsule-nav-open .capsule-nav-link{display:flex!important;align-items:center;justify-content:flex-start!important;min-height:46px;padding:12px 16px!important;color:#17262c!important;background:#f3f5f4!important;border-radius:13px!important;font-size:15px!important}
+ .marketing-site .capsule-nav-open .capsule-nav-link.is-current,.booking-page .capsule-nav-open .capsule-nav-link.is-current{background:#dfe9e4!important;color:#192e29!important}
+ .marketing-site .capsule-glass-highlight,.booking-page .capsule-glass-highlight{display:none!important}
+ .om-mobile-tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;z-index:89;bottom:0;left:0;right:0;gap:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(249,251,250,.97);border-top:1px solid #dde4e1;box-shadow:0 -6px 28px #17262c0c;backdrop-filter:blur(18px)}
+ .om-mobile-tabbar a{min-height:48px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;font-size:11px;font-weight:550;color:#62736e;text-decoration:none;transition:color .2s,transform .2s}
+ .om-mobile-tabbar a span{width:46px;height:29px;border-radius:16px;display:grid;place-items:center}
+ .om-mobile-tabbar a.is-active{color:#173a33;font-weight:700}.om-mobile-tabbar a.is-active span{background:#dce8e1;color:#173a33}
+ .om-mobile-tabbar a:active{transform:scale(.94)}
+ .marketing-site .lux-floating-contact,.booking-page .lux-floating-contact{bottom:calc(86px + env(safe-area-inset-bottom))!important;right:11px!important;gap:7px!important;z-index:80!important}
+ .marketing-site .lux-floating-contact a,.booking-page .lux-floating-contact a{width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important;min-height:44px!important;border-radius:50%!important;padding:0!important;display:grid!important;place-items:center!important}
+ .marketing-site .lux-floating-contact a span,.booking-page .lux-floating-contact a span{display:none!important}
+ .marketing-site .site-container-v2,.marketing-site .om17-container{max-width:100%!important;width:100%!important;margin-inline:auto!important;padding-inline:16px!important}
+ .om-content-toc{margin:20px auto 10px!important;padding:0 16px!important}
+ .om-content-toc h2{font-size:15px!important;line-height:1.25!important;margin-bottom:9px!important}
+ .om-content-toc>div{display:flex;flex-wrap:nowrap;overflow:auto;scrollbar-width:none;gap:6px;padding-bottom:5px;scroll-snap-type:x proximity}
+ .om-content-toc>div::-webkit-scrollbar{display:none}.om-content-toc a{flex:0 0 auto;padding:9px 13px;font-size:12px;scroll-snap-align:start;border-color:#dae2df;background:#fff;color:#233c35}
+ .om-content-toc a:active{background:#dce8e1;transform:scale(.98)}
+ .om-detail-page .marketing-hero,.om-index-page .marketing-index-hero{display:flex!important;flex-direction:column!important;min-height:0!important;height:auto!important;padding:64px 0 0!important;background:#f3f5f4!important;color:#17262c!important;overflow:visible!important}
+ .om-detail-page .marketing-page-hero-photo,.om-index-page .marketing-page-hero-photo{order:-1!important;position:relative!important;width:100%!important;max-width:none!important;min-height:0!important;height:clamp(210px,65vw,365px)!important;margin:0!important;border-radius:0 0 24px 24px!important;overflow:hidden!important;opacity:1!important;transform:none!important;clip-path:none!important}
+ .om-detail-page .marketing-page-hero-photo img,.om-index-page .marketing-page-hero-photo img{display:block;width:100%!important;height:100%!important;object-fit:cover!important;transform:none!important}
+ .om-detail-page .marketing-page-photo-label,.om-index-page .marketing-page-photo-label{display:none!important}
+ .om-detail-page .marketing-hero-content,.om-index-page .marketing-hero-content{position:relative!important;transform:none!important;padding:20px 16px 12px!important;width:100%!important;max-width:none!important;background:transparent!important;color:#17262c!important}
+ .om-detail-page .marketing-hero-grid{display:block!important;grid-template-columns:1fr!important;gap:0!important}
+ .om-detail-page .marketing-hero-title,.om-index-page .marketing-index-hero h1{font-size:clamp(30px,8vw,44px)!important;line-height:1.03!important;font-weight:750!important;letter-spacing:-.055em!important;margin:7px 0 12px!important;color:#17262c!important;text-transform:none!important;max-width:100%!important}
+ .om-index-page .marketing-index-hero h1 span{color:#5d7469!important;font-size:.78em!important;display:block;margin-top:5px}
+ .om-detail-page .marketing-hero-intro,.om-index-page .marketing-index-hero p{font-size:15px!important;line-height:1.55!important;color:#51645d!important;max-width:100%!important}
+ .om-detail-page .marketing-hero-meta,.om-detail-page .marketing-hero-actions .button-glass,.om-index-page .marketing-index-hero .eyebrow{display:none!important}
+ .om-detail-page .marketing-hero-actions,.om-index-page .marketing-hero-actions{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:16px 0 0!important}
+ .marketing-site .site-button-v2,.marketing-site .om17-button,.marketing-site .om-home-button{min-height:44px!important;padding:11px 17px!important;border-radius:999px!important;font-size:13px!important;max-width:100%!important;white-space:normal!important;line-height:1.25!important}
+ .om-detail-page .marketing-hero-actions .button-bright,.om-index-page .marketing-hero-actions .button-bright{background:#253d3d!important;color:#fff!important;border-color:#253d3d!important;justify-content:center!important}
+ .om-detail-page .breadcrumbs{margin:0 0 9px!important;display:flex;flex-wrap:wrap;gap:4px;color:#60736a!important;font-size:11px!important}
+ .om-detail-page .breadcrumbs a{color:#60736a!important}
+ .om-detail-page .marketing-main-section,.om-index-page .marketing-main-section,.om-home-toc+.om-reference-section{padding:26px 0!important;min-height:0!important;background:transparent!important}
+ .om-detail-page .marketing-two-col{display:flex!important;flex-direction:column!important;gap:18px!important}
+ .om-detail-page .marketing-copy{max-width:none!important;min-width:0!important}
+ .om-detail-page .marketing-copy h2,.marketing-site .om-reference-section h2,.om-detail-page .marketing-section-heading h2,.om17-home .om17-section-heading h2{font-size:clamp(24px,6.5vw,32px)!important;line-height:1.12!important;letter-spacing:-.04em!important;text-transform:none!important;color:#17262c!important;margin-bottom:12px!important}
+ .om-detail-page .marketing-copy p,.om-reference-section p,.om17-home .om17-section-heading p{font-size:14px!important;line-height:1.65!important;color:#52645d!important;margin-bottom:14px!important;max-width:none!important}
+ .om-detail-page .marketing-check-panel,.om-detail-page .related-card,.om-index-page .marketing-index-card{border:1px solid #dce4df!important;background:#fff!important;box-shadow:none!important;border-radius:18px!important;color:#17262c!important;padding:16px!important;min-width:0!important}
+ .om-detail-page .marketing-check-panel h3,.om-detail-page .related-card h3,.om-index-page .marketing-index-card h2{font-size:17px!important;color:#17262c!important;letter-spacing:-.025em!important;line-height:1.2!important;font-weight:700!important}
+ .om-detail-page .marketing-check-list li{font-size:13px!important;line-height:1.45!important;padding:9px 0!important;min-height:0!important;border-color:#e3e9e5!important}
+ .om-detail-page .marketing-check-list li span{width:auto!important;min-width:15px!important;height:auto!important;color:#52756a!important;background:transparent!important}
+ .om-detail-page .marketing-faq-section{padding:28px 0!important;background:#eef3ef!important;color:#17262c!important}
+ .om-detail-page .marketing-faq-shell{display:flex!important;flex-direction:column!important;gap:16px!important;min-width:0!important}
+ .om-detail-page .marketing-faq-shell h2,.om-detail-page .marketing-faq-shell h2 span{font-size:27px!important;color:#17262c!important;line-height:1.1!important}
+ .om-detail-page .marketing-faq-shell p,.om-detail-page .faq-answer-v2 p{color:#53655d!important;font-size:14px!important;line-height:1.6!important}
+ .om-detail-page .faq-item-v2{background:#fff!important;border:1px solid #dce4df!important;border-radius:14px!important;margin:7px 0!important}
+ .om-detail-page .faq-item-v2 summary{font-size:14px!important;padding:12px 14px!important;color:#17262c!important}
+ .om-detail-page .related-card-grid,.om-index-page .marketing-index-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .om-detail-page .related-card,.om-index-page .marketing-index-card{padding:13px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important;min-height:0!important}
+ .om-detail-page .related-card p,.om-index-page .marketing-index-card p{color:#52645d!important;font-size:12px!important;line-height:1.5!important}
+ .om-detail-page .related-card>span,.om-index-page .index-card-number{display:none!important}
+ .om-detail-page .marketing-page-bottom-cta{padding:26px 16px!important;background:#253d3d!important;border-radius:20px!important;margin:10px 12px 24px!important}
+ .om-detail-page .marketing-page-bottom-cta-inner{padding:0!important;display:flex!important;flex-direction:column!important;gap:14px!important}
+ .om-detail-page .marketing-page-bottom-cta h2{font-size:26px!important;line-height:1.1!important;color:#fff!important}
+ .om-detail-page .marketing-page-bottom-cta p{font-size:14px!important;color:#e3eae4!important}
+ .om-information-table{font-size:12px!important}.om-information-table tbody th,.om-information-table tbody td,.om-information-table thead th{padding:10px!important}
+ .om-information-table thead th{background:#253d3d!important}.om-information-table tbody th{background:#f7faf7!important}
+ .om-mobile-masterclass-image{display:block;padding-top:64px!important;width:100%;height:calc(64px + min(62vw,320px));overflow:hidden;border-radius:0 0 22px 22px}
+ .om-mobile-masterclass-image img{display:block;width:100%;height:100%;object-fit:cover}
+ .om-detail-page .pdi-motion-hero{padding-top:16px!important;min-height:0!important;background:#f3f5f4!important;color:#17262c!important}
+ .om-detail-page .pdi-motion-copy{padding:18px 16px!important}
+ .om-detail-page .pdi-motion-copy h1,.om-detail-page .pdi-motion-copy h1 em{font-size:34px!important;line-height:1.03!important;color:#17262c!important;text-transform:none!important}
+ .om-detail-page .pdi-motion-lead{color:#51645d!important;font-size:14px!important;line-height:1.55!important}
+ .om-detail-page .pdi-motion-visual{display:none!important}
+ .om17-home .om17-section{padding:26px 0!important;min-height:0!important;max-width:100%!important}
+ .om17-home .om17-services,.om17-home .om17-problems,.om17-home .om17-pricing,.om17-home .om17-resources{background:#f3f5f4!important}
+ .om17-home .om17-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;display:grid!important}
+ .om17-home .om17-service-card{background:#fff!important;border:1px solid #dae2de!important;border-radius:17px!important;overflow:hidden!important;min-width:0!important;box-shadow:none!important}
+ .om17-home .om17-service-image{height:auto!important;aspect-ratio:1.35!important;min-height:0!important;border-radius:0!important}
+ .om17-home .om17-service-image img{object-fit:cover!important;width:100%!important;height:100%!important}
+ .om17-home .om17-service-copy{padding:12px!important}
+ .om17-home .om17-service-copy h3{font-size:16px!important;line-height:1.2!important;color:#17262c!important;letter-spacing:-.02em!important}
+ .om17-home .om17-service-copy p{font-size:12px!important;line-height:1.5!important;color:#52645d!important}
+ .om17-home .om17-service-copy a{font-size:12px!important;color:#253d3d!important}
+ .om17-home .om17-pathway-grid{display:grid!important;grid-template-columns:1fr!important;gap:9px!important}
+ .om17-home .om17-pathway-card{border-radius:16px!important;padding:13px!important;min-height:80px!important}
+ .om17-home .om17-resource-grid,.om17-home .om17-price-grid{gap:10px!important}
+ .om17-home .om17-resource-card,.om17-home .om17-price-grid article{border-radius:17px!important}
+ .om17-home .om-car-showcase__copy h1{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;letter-spacing:-.055em!important}
+ .om17-home .om-car-showcase__eyebrow,.om17-home .om-car-showcase__kicker,.om17-home .om-car-showcase__vehicle-label{display:none!important}
+ .om17-home .om-car-showcase__actions a{border-radius:999px!important;min-height:44px!important;font-size:13px!important}
+ .booking-page .booking-shell-v2{margin:0!important;padding:78px 16px 24px!important;display:flex!important;flex-direction:column!important;width:100%!important;gap:15px!important}
+ .booking-page .booking-intro-v2 h1{font-size:34px!important;line-height:1.06!important;color:#17262c!important;letter-spacing:-.045em!important}
+ .booking-page .booking-form-v2{width:100%!important;padding:15px!important;border-radius:20px!important;background:#fff!important;border:1px solid #dce4df!important;box-shadow:none!important}
+ .booking-page .booking-fields-v2{grid-template-columns:1fr!important;gap:12px!important}
+ .booking-page .booking-fields-v2 label{color:#17262c!important}
+ .booking-page .booking-fields-v2 input,.booking-page .booking-fields-v2 textarea,.booking-page .booking-fields-v2 select{background:#f6f8f7!important;border:1px solid #d4e0d9!important;border-radius:12px!important;color:#17262c!important;min-height:45px!important;font-size:16px!important}
+ .booking-page .booking-submit-v2{border-radius:999px!important;background:#253d3d!important;color:white!important;min-height:46px!important}
+ .marketing-site .luxury-footer,.booking-page .luxury-footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
+ .om-detail-page .marketing-hero-content,.om-index-page .marketing-hero-content{animation:om-mobile-enter .4s cubic-bezier(.2,.76,.25,1) both}
+ .om-detail-page .related-card:active,.om-index-page .marketing-index-card:active,.om17-home .om17-service-card:active{transform:scale(.985)!important}
+ @keyframes om-mobile-enter{from{opacity:.15;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes om-mobile-sheet{from{opacity:0;translate:0 -12px}to{opacity:1;translate:0 0}}
+}
+@media(max-width:380px){.om-detail-page .related-card-grid,.om-index-page .marketing-index-grid{grid-template-columns:1fr!important}}
+@media(prefers-reduced-motion:reduce){.om-mobile-tabbar a,.om-content-toc a,.om-detail-page .marketing-hero-content,.om-index-page .marketing-hero-content,.capsule-nav-open{animation:none!important;transition:none!important}}
+
+.om-booking-hero{grid-column:1/-1;margin:0 0 20px}
+.booking-page .om-content-toc{margin:14px 0}
+.booking-page .om-reference-section h2{font-size:22px}
+.booking-page .om-reference-section p{font-size:14px;color:inherit}
+@media(max-width:767px){.booking-page .om-booking-hero{margin:0 -16px 5px;width:calc(100% + 32px);border-radius:0 0 22px 22px}.booking-page .om-booking-hero img{height:clamp(200px,65vw,300px);object-fit:cover}.booking-page #booking-form{scroll-margin-top:85px}}

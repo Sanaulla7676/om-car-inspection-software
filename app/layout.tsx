@@ -3,6 +3,7 @@ import "./globals.css";
 import "./marketing.css";
 import "./animation-effects.css";
 import "./homepage-sections.css";
+import "./mobile-editorial.css";
 import { QueryProvider } from "@/components/query-provider";
 import { PwaRegister } from "@/components/pwa-register";
 import { Geist } from "next/font/google";
@@ -15,10 +16,10 @@ const siteUrl = "https://om-car-inspection-software.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "OMCAR Car Inspection & PDI Training | Book an Inspection or Learn PDI",
+    default: "OMCAR | Car Inspection, New Car PDI & Training in Bengaluru",
     template: "%s | OMCAR Car Inspection"
   },
-  description: "Book a new-car PDI or pre-owned car inspection, or explore six-day practical PDI training in car checks, evidence capture and reporting.",
+  description: "Enquire about new-car PDI, used-car inspection and practical six-day car inspection training in Bengaluru. Confirm availability, scope and pricing.",
   applicationName: "OMCAR Car Inspection",
   alternates: { canonical: "/" },
   openGraph: {
