@@ -96,7 +96,7 @@ export function HomeHero() {
         <div className="om-car-showcase__copy">
           <p className="om-car-showcase__eyebrow"><span /> OMCAR CAR INSPECTION</p>
           <p className="om-car-showcase__kicker">CONFIDENCE STARTS BEFORE THE DRIVE</p>
-          <h1>SEE BEYOND<br /><em>THE SURFACE.</em></h1>
+          <h1><span className="om-desktop-home-title">SEE BEYOND<br /><em>THE SURFACE.</em></span><span className="om-mobile-home-title">Car inspection in Bengaluru</span></h1>
           <p className="om-car-showcase__description">Expert-led car inspections. Clear evidence. Better-informed decisions before you buy or accept delivery.</p>
           <div className="om-car-showcase__actions">
             <Link href="/book-inspection" className="om-car-showcase__primary">Book an Inspection <ArrowRight size={16} /></Link>
