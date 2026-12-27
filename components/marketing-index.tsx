@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import type { MarketingPageContent } from "@/lib/marketing-content";
 import { SiteNavigation } from "@/components/site-navigation";
 import { SiteFooter } from "@/components/site-footer";
@@ -16,10 +15,9 @@ export function MarketingIndexPage({ kind, pages }: { kind: "service" | "guide";
       <main>
         <section className="marketing-index-hero">
           <div className="marketing-hero-content">
-            <p className="eyebrow eyebrow-on-dark"><span className="eyebrow-live-dot" /> {isGuide ? "KNOWLEDGE LIBRARY" : "INSPECTION SERVICES"}</p>
-            <h1>{isGuide ? "Learn what to check." : "Choose the right inspection."}<span>{isGuide ? "Understand what it can prove." : "Know the scope before you book."}</span></h1>
+            <h1>{isGuide ? "Car inspection guides" : "Car inspection services"}</h1>
             <p>{isGuide ? "Practical car inspection guides on condition checks, PDI, photos, diagnostics, reports and the limits of a visual assessment." : "Separate service pages explain the purpose, typical checks and limitations of each option. The final scope, availability and fees are confirmed before booking."}</p>
-            <div className="marketing-hero-actions"><Link href={isGuide ? "/services" : "/book-inspection"} className="site-button-v2 button-bright">{isGuide ? "Explore inspection services" : "Request a booking"} <ArrowRight size={15} /></Link>{isGuide && <Link href="/masterclass" className="site-button-v2 button-glass">Learn inspection skills <ArrowRight size={15} /></Link>}</div>
+            <div className="marketing-hero-actions"><Link href={isGuide ? "/services" : "/book-inspection"} className="site-button-v2 button-bright">{isGuide ? "View Services" : "Book an Inspection"} </Link>{isGuide && <Link href="/masterclass" className="site-button-v2 button-glass">Learn inspection skills </Link>}</div>
           </div>
           <div className="marketing-page-hero-photo marketing-index-hero-photo" data-gsap-page-expand>
             <img
@@ -29,7 +27,6 @@ export function MarketingIndexPage({ kind, pages }: { kind: "service" | "guide";
               alt={isGuide ? "Car inspection coaching in a workshop" : "Luxury SUV in a bright showroom"}
               fetchPriority="high"
             />
-            <div className="marketing-page-photo-label"><span>{isGuide ? "PRACTICAL INSPECTION LEARNING" : "CAR PDI & INSPECTION"}</span><b>{isGuide ? "Learn the method" : "Choose the right inspection"}</b></div>
           </div>
         </section>
         <nav className="om-content-toc site-container-v2" aria-label="Table of contents"><h2>On this page</h2><div><a href="#choose-intent">How to choose</a><a href="#available-topics">Available {isGuide ? "guides" : "services"}</a></div></nav>
@@ -54,7 +51,7 @@ export function MarketingIndexPage({ kind, pages }: { kind: "service" | "guide";
                 
                 <h2>{page.title}</h2>
                 <p>{page.intro}</p>
-                <Link href={((isGuide ? "/guides/" : "/services/") + page.slug) as any} className="index-card-link">Read details <ArrowRight size={14} /></Link>
+                <Link href={((isGuide ? "/guides/" : "/services/") + page.slug) as any} className="index-card-link" aria-label={"View " + page.title}>View details</Link>
               </article>)}
             </div>
             {pages.length === 0 && <div className="marketing-empty-state">Content is being prepared.</div>}

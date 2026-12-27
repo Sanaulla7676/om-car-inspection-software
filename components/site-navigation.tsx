@@ -2,19 +2,22 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowRight, Menu, X, Search, UserRound, PhoneCall, MessageCircle, Home, CarFront, GraduationCap, CalendarDays } from "lucide-react";
+import { Menu, X, Search, PhoneCall, MessageCircle, Home, CarFront, GraduationCap, CalendarDays } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 
 const links = [
   { label: "Home", href: "/" },
   { label: "Car Inspections", href: "/services" },
   { label: "PDI Training", href: "/masterclass" },
-  { label: "About", href: "/about" }
+  { label: "About", href: "/about" },
+  { label: "Guides", href: "/guides" },
+  { label: "Contact", href: "/contact" }
 ];
 
 export function SiteNavigation() {
   const pathname = usePathname();
   const router = useRouter();
+  const training = pathname === "/masterclass" || pathname === "/book-masterclass";
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -39,6 +42,8 @@ export function SiteNavigation() {
     setSearchOpen(false);
     setMobileOpen(false);
   }, [pathname]);
+
+  useEffect(() => { const exit = (event: KeyboardEvent) => { if (event.key === "Escape") { setMobileOpen(false); setSearchOpen(false); } }; window.addEventListener("keydown", exit); return () => window.removeEventListener("keydown", exit); }, []);
 
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -69,7 +74,8 @@ export function SiteNavigation() {
               <Link
                 href={item.href as any}
                 key={item.href}
-                className={"capsule-nav-link luxury-nav-link" + (active ? " is-current" : "")}
+                className={"capsule-nav-link luxury-nav-link" + (active ? " is-current" : "") + (item.href === "/guides" || item.href === "/contact" ? " om-menu-extra" : "")}
+                aria-current={active ? "page" : undefined}
                 onClick={() => setMobileOpen(false)}
               >
                 <span>{item.label}</span>
@@ -91,8 +97,8 @@ export function SiteNavigation() {
               </form>
             )}
           </div>
-          <Link href="/login" className="lux-header-icon" aria-label="Open sign-in"><UserRound size={17} /></Link>
-          <Link href="/book-inspection" className="lux-header-login">Book Inspection <ArrowRight size={14} /></Link>
+          
+          <Link href={training ? "/book-masterclass" : "/book-inspection"} className="lux-header-login">{training ? "Training Enquiry" : "Book Inspection"}</Link>
         </div>
 
         <button className="site-mobile-toggle" type="button" onClick={() => setMobileOpen((open) => !open)} aria-expanded={mobileOpen} aria-label={mobileOpen ? "Close navigation" : "Open navigation"}>
@@ -108,7 +114,7 @@ export function SiteNavigation() {
           { href: "/book-inspection", label: "Book", Icon: CalendarDays }
         ].map(({href,label,Icon}) => {
           const active = href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
-          return <Link href={href as any} key={href} aria-current={active ? "page" : undefined} className={active ? "is-active" : ""}><span><Icon size={21} strokeWidth={1.8}/></span><small>{label}</small></Link>;
+          return <Link href={href as any} key={href} aria-current={active ? "page" : undefined} className={(active ? "is-active" : "") + (href === "/book-inspection" ? " om-tab-book" : "")}><span><Icon size={21} strokeWidth={1.8}/></span><small>{label}</small></Link>;
         })}
       </nav>
       <div className={"lux-floating-contact" + (enquiryInView ? " is-hidden-for-enquiry" : "")} aria-label="Contact OMCAR Car Inspection">

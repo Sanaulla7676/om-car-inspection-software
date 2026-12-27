@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
-import { ArrowUpRight, CarFront, GraduationCap, ShieldCheck } from "lucide-react";
+import { CarFront, GraduationCap, ShieldCheck } from "lucide-react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 
@@ -29,9 +29,9 @@ const pathways = [
   },
   {
     number: "03",
-    title: "Enquire About Training",
+    title: "PDI Training",
     detail: "Explore the six-day learning path, ask about current batches and confirm what practical sessions include.",
-    href: "/book-masterclass",
+    href: "/masterclass",
     tag: "LEARN THE METHOD",
     Icon: GraduationCap,
     signalLabel: "Training signal",
@@ -179,15 +179,14 @@ export function PdiPathwayHub() {
           <span className="pdi-speed-streak pdi-speed-streak--three" />
           <img className="pdi-speed-car pdi-speed-car--one" src="/car-assets/08_blue_Tata_Nexon.png" alt="" />
           <img className="pdi-speed-car pdi-speed-car--two" src="/car-assets/03_red_WagonR.png" alt="" />
-          <span className="pdi-speedway-label">CHECK BEFORE YOU COMMIT <i /> CLEAR REPORTS, BETTER QUESTIONS</span>
         </div>
 
         <div className="pdi-pathway-grid">
           {pathways.map(({ number, title, detail, href, tag, Icon, signalLabel }) => (
             <Link key={number} href={href as any} className="pdi-pathway-card">
               <div className="pdi-pathway-card-top">
-                <span className="pdi-pathway-number">{number}</span>
-                <span className="pdi-pathway-tag">{tag}</span>
+                
+                
               </div>
               <div className="pdi-pathway-title-row">
                 <span className="pdi-pathway-icon"><Icon size={21} strokeWidth={1.65} /></span>
@@ -201,7 +200,7 @@ export function PdiPathwayHub() {
                 </span>
               </div>
               <p className="pdi-pathway-detail">{detail}</p>
-              <span className="pdi-pathway-action">View details <ArrowUpRight size={17} /></span>
+              <span className="pdi-pathway-action">View {title}</span>
             </Link>
           ))}
         </div>
@@ -209,3 +208,4 @@ export function PdiPathwayHub() {
     </section>
   );
 }
+

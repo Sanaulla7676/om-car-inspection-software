@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
-import { ArrowRight, CarFront, Footprints, Gauge, ShieldCheck, TriangleAlert } from "lucide-react";
+import { CarFront, Footprints, Gauge, ShieldCheck, TriangleAlert } from "lucide-react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 
@@ -91,7 +91,6 @@ export function RoadJourney() {
           <div className="road-warning-board"><TriangleAlert size={21} /><b>CHECK AHEAD</b><small>NOT GUESSWORK</small></div>
         </div>
         <img className="road-hero-car" src="/car-assets/10_black_Toyota_Prado.png" alt="" />
-        <span className="road-road-caption">SAFE ROUTE <i /> CLEAR EVIDENCE <i /> BETTER DECISIONS</span>
       </div>
 
       <div className="road-story-copy">
@@ -104,10 +103,11 @@ export function RoadJourney() {
             <span><ShieldCheck size={16} /> Safety and clear limitations</span>
             <span><CarFront size={16} /> Evidence you can revisit</span>
           </div>
-          <Link href="/guides/what-to-check-before-buying-used-car" className="road-copy-cta">Read the buyer checklist <ArrowRight size={16} /></Link>
+          <Link href="/guides/what-to-check-before-buying-used-car" className="road-copy-cta">Read the buyer checklist </Link>
         </div>
       </div>
       
     </section>
   );
 }
+

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ChevronRight, ShieldCheck } from "lucide-react";
+
 import type { MarketingPageContent } from "@/lib/marketing-content";
 import { servicePages, guidePages } from "@/lib/marketing-content";
 import { editorial, guideEditorial } from "@/lib/marketing-editorial";
@@ -28,7 +28,20 @@ export function MarketingPage({ content }: { content: MarketingPageContent }) {
   const paragraphs = extra ? [extra.read, extra.action] : guideExtra ?? [];
   const isStatic = content.kind === "static";
   const actionLabel = isMasterclass ? "Training enquiry" : isGuide ? "Ask about an inspection" : "Request an inspection";
-  const primaryPath = content.primaryHref || "/book-inspection";
+  const bookingTypes: Record<string, [string, string]> = {
+    "new-car-pdi": ["New car PDI", "Book New Car PDI"],
+    "used-car-inspection": ["Used car inspection", "Book Used Car Inspection"],
+    "used-car-pdi": ["Used-car PDI", "Book Used Car PDI"],
+    "pre-purchase-inspection": ["Pre-purchase inspection", "Book Pre-Purchase Inspection"],
+    "car-diagnostics": ["Diagnostic assessment", "Enquire About Diagnostics"],
+    "fleet-car-inspection": ["Fleet / dealer support", "Enquire About Fleet Inspection"],
+    "dealer-inspection-support": ["Fleet / dealer support", "Enquire About Dealer Support"],
+  };
+  const selectedBooking = bookingTypes[content.slug];
+  const primaryPath = selectedBooking ? "/book-inspection?type=" + encodeURIComponent(selectedBooking[0]) : content.slug === "inspection-report" ? "/sample-report" : content.slug === "contact" ? "https://wa.me/918880339999" : (content.primaryHref || "/book-inspection").replace("/services/vehicle-diagnostics", "/services/car-diagnostics").replace("/services/fleet-vehicle-inspection", "/services/fleet-car-inspection").replace("/services/vehicle-condition-assessment", "/services/car-condition-assessment");
+  const primaryLabel = selectedBooking?.[1] || (content.slug === "inspection-report" ? "View Sample Report" : content.slug === "contact" ? "WhatsApp Enquiry" : isMasterclass ? "Enquire About Training" : content.primaryLabel || actionLabel);
+  const secondaryPath = content.slug === "contact" ? "tel:+918880339999" : content.slug === "inspection-report" ? "/book-inspection" : isGuide ? "/services" : content.slug === "used-car-inspection" ? "/guides/used-car-inspection-checklist" : "/sample-report";
+  const secondaryLabel = content.slug === "contact" ? "Call OMCAR" : content.slug === "inspection-report" ? "Book an Inspection" : isGuide ? "View Services" : content.slug === "used-car-inspection" ? "View Checklist" : "View Sample Report";
   const toc = [
     ...(isMasterclass ? [{ id: "masterclass-schedule-heading", label: "Six-day programme" }] : []),
     { id: "overview-heading", label: isGuide ? "Overview" : "Scope and approach" },
@@ -96,7 +109,7 @@ const DEFAULT_PAGE_HERO = {
 };
   const pageHero = PAGE_HERO_IMAGES[content.slug] || DEFAULT_PAGE_HERO;
   const heroImage = pageHero.image;
-  const heroImageLabel = pageHero.label;
+  
   const breadcrumbs = [
     { label: "Home", href: "/" },
     ...(isStatic ? [] : [{ label: isGuide ? "Guides" : "Services", href: isGuide ? "/guides" : "/services" }]),
@@ -139,7 +152,7 @@ const DEFAULT_PAGE_HERO = {
           <section className="marketing-hero">
             <div className="marketing-hero-content">
               <nav className="breadcrumbs" aria-label="Breadcrumb">
-                {breadcrumbs.map((crumb, index) => <span key={crumb.label} className="breadcrumb-item">{index > 0 && <ChevronRight size={12} />}<Link href={crumb.href as any}>{crumb.label}</Link></span>)}
+                {breadcrumbs.map((crumb, index) => <span key={crumb.label} className="breadcrumb-item">{index > 0 && <span aria-hidden="true" className="om-breadcrumb-divider">/</span>}{index === breadcrumbs.length - 1 ? <span aria-current="page">{crumb.label}</span> : <Link href={crumb.href as any}>{crumb.label}</Link>}</span>)}
               </nav>
               <div className="marketing-hero-grid">
                 <div>
@@ -148,15 +161,10 @@ const DEFAULT_PAGE_HERO = {
                   
                   <p className="marketing-hero-intro">{content.intro}</p>
                   <div className="marketing-hero-actions">
-                    <Link href={(content.primaryHref || (isGuide ? "/services/used-car-inspection" : "/book-inspection")) as any} className="site-button-v2 button-bright">{content.primaryLabel || (isGuide ? "Explore inspection services" : "Request an inspection")} <ArrowRight size={15} /></Link>
-                    <Link href="/login" className="site-button-v2 button-glass"><ShieldCheck size={15} /> Team sign in</Link>
+                    <Link href={primaryPath as any} className="site-button-v2 button-bright">{primaryLabel}</Link>
+                    <Link href={secondaryPath as any} className="site-button-v2 button-glass om-ux-secondary">{secondaryLabel}</Link>
                   </div>
                 </div>
-                <aside className="marketing-hero-meta" data-gsap-reveal>
-                  <span className="meta-kicker">{isGuide ? "WHAT THIS PAGE COVERS" : "A CLEARER WORKFLOW"}</span>
-                  <strong>{isGuide ? "Learn the limits as well as the checks." : "Define scope before the inspection begins."}</strong>
-                  <p>{isGuide ? "Use the guide to ask better questions and identify when more evidence is needed." : "Access, test conditions and available evidence shape what an inspection can establish."}</p>
-                </aside>
               </div>
             </div>
             {isMasterclass ? (
@@ -164,7 +172,6 @@ const DEFAULT_PAGE_HERO = {
             ) : (
               <div className="marketing-page-hero-photo" data-gsap-page-expand>
                 <img src={heroImage} alt={pageHero.alt} fetchPriority="high" />
-                <div className="marketing-page-photo-label"><span>{heroImageLabel}</span><b>{content.title}</b></div>
               </div>
             )}
           </section>
@@ -194,7 +201,7 @@ const DEFAULT_PAGE_HERO = {
               <p>{content.overview}</p>
               {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
               <p className="om-inline-links">Related: <Link href="/services/new-car-pdi">New car PDI</Link> · <Link href="/services/used-car-inspection">Used car inspection</Link> · <Link href="/sample-report">Report format</Link></p>
-              <Link href={(isGuide ? (content.primaryHref || "/services") : "/book-inspection") as any} className="text-link-v2">{isGuide ? "Explore the relevant service" : "Discuss this service"} <ArrowRight size={14} /></Link>
+              <Link href={primaryPath as any} className="text-link-v2">{primaryLabel}</Link>
             </article>
             <aside className="marketing-check-panel site-spotlight" data-gsap-reveal>
               <h3 id="inspection-checklist-heading">{isGuide ? "Checklist to keep in mind" : "What a structured review may cover"}</h3>
@@ -215,7 +222,7 @@ const DEFAULT_PAGE_HERO = {
                   <tr><th scope="row">{isMasterclass ? "Learning focus" : "Purpose"}</th><td>{content.tagline}</td></tr>
                   <tr><th scope="row">{isGuide ? "Key evidence" : "Evidence and records"}</th><td>{extra?.evidence || content.checks.slice(0, 2).join("; ")}</td></tr>
                   <tr><th scope="row">Follow-up</th><td>{extra?.followup || content.faqs[0]?.answer || "Confirm unresolved concerns with the appropriate specialist."}</td></tr>
-                  <tr><th scope="row">Next step</th><td><Link href={primaryPath as any}>{content.primaryLabel || actionLabel}</Link></td></tr>
+                  <tr><th scope="row">Next step</th><td><Link href={primaryPath as any}>{primaryLabel}</Link></td></tr>
                 </tbody>
               </table>
             </div>
@@ -224,7 +231,7 @@ const DEFAULT_PAGE_HERO = {
 
         <section className="marketing-faq-section" aria-labelledby="common-questions-heading">
           <div className="site-container-v2 marketing-faq-shell">
-            <div data-reveal><h2 id="common-questions-heading">Before you book<br /><span>know the scope.</span></h2><p>Scope, limitations and next steps should be plain before anyone relies on an inspection result.</p></div>
+            <div data-reveal><h2 id="common-questions-heading">Frequently asked questions</h2><p>Scope, limitations and next steps should be plain before anyone relies on an inspection result.</p></div>
             <div className="faq-list-v2">
               {content.faqs.map((faq, index) => <details key={faq.question} className="faq-item-v2" data-reveal data-reveal-delay={index * 55}><summary><span>{faq.question}</span><i /></summary><div className="faq-answer-v2"><p>{faq.answer}</p></div></details>)}
             </div>
@@ -235,15 +242,15 @@ const DEFAULT_PAGE_HERO = {
           <div className="site-container-v2">
             <div className="marketing-section-heading" data-reveal><h2 id="related-inspections-heading">{isGuide ? "Related learning guides" : "Other ways we can help"}</h2><p>{isGuide ? "Continue learning with closely related topics." : "Explore related inspection services and reporting options."}</p></div>
             <div className="related-card-grid">
-              {nearby.map((page, index) => <Link key={page.slug} href={((isGuide ? "/guides/" : "/services/") + page.slug) as any} className="related-card" data-reveal data-reveal-delay={index * 55}><span>{isGuide ? "LEARNING GUIDE" : "INSPECTION SERVICE"}</span><h3>{page.title}</h3><p>{page.tagline}</p><ArrowRight size={16} /></Link>)}
+              {nearby.map((page, index) => <Link key={page.slug} href={((isGuide ? "/guides/" : "/services/") + page.slug) as any} className="related-card" data-reveal data-reveal-delay={index * 55}><h3>{page.title}</h3><p>{page.tagline}</p></Link>)}
             </div>
           </div>
         </section>}
 
         <section className="marketing-page-bottom-cta">
           <div className="site-container-v2 marketing-page-bottom-cta-inner" data-reveal>
-            <div><h2>{isGuide ? "Turn a better question into a clearer inspection." : isMasterclass ? "Ready to learn the method?" : "Choose the inspection that fits your car."}</h2><p>{isGuide ? "Choose the service that fits your car and situation. Confirm the scope before you book." : isMasterclass ? "Send a request for the current batch details, then confirm all terms directly before enrolling." : "Share the car and your goal. The team can discuss availability, access and the agreed deliverables."}</p></div>
-            <Link href={(content.primaryHref || "/book-inspection") as any} className="site-button-v2 button-bright">{content.primaryLabel || "Request an inspection"} <ArrowRight size={15} /></Link>
+            <div><h2>{isGuide ? "Find the right car inspection" : isMasterclass ? "Book your PDI training" : "Book your car inspection"}</h2><p>{isGuide ? "Choose the service that fits your car and situation. Confirm the scope before you book." : isMasterclass ? "Send a request for the current batch details, then confirm all terms directly before enrolling." : "Share the car and your goal. The team can discuss availability, access and the agreed deliverables."}</p></div>
+            <Link href={primaryPath as any} className="site-button-v2 button-bright">{primaryLabel}</Link>
           </div>
         </section>
       </main>

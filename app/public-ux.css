@@ -1,0 +1,165 @@
+/* OMCAR public experience: deliberate, accessible action hierarchy.
+   All rules are scoped to public marketing and booking routes. */
+html body :is(.marketing-site,.booking-page){
+  --ux-ink:#17212d;
+  --ux-muted:#45535c;
+  --ux-surface:#f6f7f5;
+  --ux-primary:#213e38;
+  --ux-primary-hover:#162e29;
+  --ux-gold:#f1c96b;
+  --ux-border:#87978f;
+  --ux-font:"SF Pro Text","SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  font-family:var(--ux-font)!important;
+}
+html body :is(.marketing-site,.booking-page) :is(h1,h2,h3,h4,p,button,input,textarea,select,a,label,summary){font-family:var(--ux-font)!important}
+html body :is(.marketing-site,.booking-page) :is(h1,h2,h3,h4){text-transform:none!important;letter-spacing:-.035em!important;font-weight:700!important;line-height:1.12!important}
+html body :is(.marketing-site,.booking-page) :is(.eyebrow,.eyebrow-live-dot,.lux-eyebrow,.om-home-eyebrow,.om17-kicker,.meta-kicker,.training-curriculum-kicker,.pdi-motion-kicker,.om-car-showcase__eyebrow,.om-car-showcase__kicker,.marketing-page-photo-label,.index-card-number,.pdi-pathway-card-top){display:none!important}
+html body :is(.marketing-site,.booking-page) :is(a,button,summary,input,select,textarea):focus-visible{outline:3px solid #087a83!important;outline-offset:4px!important;box-shadow:0 0 0 2px white!important}
+html body :is(.marketing-site,.booking-page) :is(a,button){-webkit-tap-highlight-color:transparent}
+html body :is(.marketing-site,.booking-page) :is(a,button):active{filter:brightness(.94)}
+html body :is(.marketing-site,.booking-page) :is(button,.site-button-v2,.om-home-button,.om17-button,.om17-text-link,.text-link-v2,.index-card-link,.pdi-motion-primary,.pdi-motion-secondary,.road-copy-cta,.lux-button,.lux-header-login,.lux-footer-contact-cta,.om-content-toc a,.booking-submit-v2,.lux-footer-admin,.training-curriculum-bottom a,.om17-contact-link){
+  border-radius:999px!important;min-height:44px!important;letter-spacing:0!important;text-transform:none!important;font-size:14px!important;font-weight:650!important;line-height:1.25!important
+}
+html body :is(.marketing-site,.booking-page) :is(.site-button-v2,.om-home-button,.om17-button,.om17-text-link,.text-link-v2,.index-card-link,.pdi-motion-primary,.pdi-motion-secondary,.road-copy-cta,.lux-button,.lux-header-login,.lux-footer-contact-cta,.lux-footer-admin,.training-curriculum-bottom a){
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:12px 20px!important;text-decoration:none!important;white-space:normal!important;max-width:100%;box-shadow:none!important;backdrop-filter:none!important;transition:background-color .18s ease,border-color .18s ease,transform .18s ease!important;
+}
+html body :is(.marketing-site,.booking-page) :is(.button-bright,.om17-button-dark,.om-home-button-primary,.booking-submit-v2,.lux-footer-contact-cta,.lux-form-submit,.pdi-motion-primary,.lux-header-login){
+ background:var(--ux-primary)!important;background-image:none!important;color:white!important;-webkit-text-fill-color:#fff!important;border:1px solid var(--ux-primary)!important;box-shadow:none!important
+}
+html body :is(.marketing-site,.booking-page) :is(.button-bright,.om17-button-dark,.om-home-button-primary,.booking-submit-v2,.lux-footer-contact-cta,.lux-form-submit,.pdi-motion-primary,.lux-header-login):hover{
+ background:var(--ux-primary-hover)!important;border-color:var(--ux-primary-hover)!important;color:white!important;transform:translateY(-1px)
+}
+html body :is(.marketing-site,.booking-page) :is(.button-glass,.om-ux-secondary,.om-home-button-secondary,.om17-text-link,.text-link-v2,.index-card-link,.road-copy-cta,.pdi-motion-secondary){
+ background:#fff!important;background-image:none!important;color:var(--ux-primary)!important;-webkit-text-fill-color:var(--ux-primary)!important;border:1px solid var(--ux-border)!important;box-shadow:none!important
+}
+html body :is(.marketing-site,.booking-page) :is(.button-glass,.om-ux-secondary,.om-home-button-secondary,.om17-text-link,.text-link-v2,.index-card-link,.road-copy-cta,.pdi-motion-secondary):hover{background:#e6ede8!important;border-color:var(--ux-primary)!important}
+html body :is(.marketing-site,.booking-page) :is(button:disabled,.booking-submit-v2:disabled){background:#e2e7e4!important;color:#45535c!important;-webkit-text-fill-color:#45535c!important;border-color:#8a9991!important;opacity:1!important;cursor:not-allowed;transform:none!important}
+html body :is(.marketing-site,.booking-page) :is(a,button) svg.lucide:is(.lucide-arrow-right,.lucide-arrow-up-right,.lucide-arrow-down,.lucide-arrow-left){display:none!important}
+html body :is(.marketing-site,.booking-page) .luxury-nav-link{min-height:44px!important;border-radius:999px!important;font-size:14px!important;font-weight:600!important;text-transform:none!important}
+html body :is(.marketing-site,.booking-page) .site-header-v2 .lux-header-login{padding:11px 18px!important}
+html body :is(.marketing-site,.booking-page) .site-header-v2 .lux-header-icon{min-width:44px!important;min-height:44px!important;border-radius:999px!important;box-shadow:none!important}
+html body :is(.marketing-site,.booking-page) .luxury-header .site-mobile-toggle{width:44px!important;height:44px!important}
+html body :is(.marketing-site,.booking-page) .luxury-nav-link.is-current{font-weight:750!important}
+html body :is(.marketing-site,.booking-page) .luxury-header .luxury-capsule-nav:not(.capsule-nav-open) .om-menu-extra{display:none!important}
+html body :is(.marketing-site,.booking-page) .lux-floating-contact a{border-radius:999px!important;min-height:44px!important;box-shadow:none!important}
+html body :is(.marketing-site,.booking-page) .lux-floating-whatsapp{background:#14663e!important;color:#fff!important}
+html body :is(.marketing-site,.booking-page) .lux-floating-call{background:#fff!important;border:1px solid #87978f!important;color:#213e38!important}
+html body :is(.marketing-site,.booking-page) .lux-floating-contact a span{font-size:13px!important}
+html body .marketing-site.om17-home .site-header-v2.om-home-glass-header .lux-header-login{background:var(--ux-gold)!important;color:#17212d!important;-webkit-text-fill-color:#17212d!important;border-color:var(--ux-gold)!important}
+html body .marketing-site.om17-home .om-car-showcase .om-car-showcase__copy h1{font-size:clamp(42px,4.7vw,76px)!important;font-family:var(--ux-font)!important;text-transform:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:750!important;line-height:1.08!important;letter-spacing:-.045em!important}
+html body .marketing-site.om17-home .om-car-showcase .om-car-showcase__description{color:#edf1f3!important;-webkit-text-fill-color:#edf1f3!important;font-size:17px!important;line-height:1.6!important;letter-spacing:0!important}
+html body .marketing-site.om17-home .om-car-showcase .om-car-showcase__actions a{min-height:48px!important;font-size:15px!important;font-weight:650!important;line-height:1.25!important;padding:13px 22px!important;text-transform:none!important;letter-spacing:0!important;border-radius:999px!important;box-shadow:none!important;backdrop-filter:none!important;white-space:normal!important}
+html body .marketing-site.om17-home .om-car-showcase .om-car-showcase__primary{background:#f1c96b!important;border:1px solid #f1c96b!important;color:#17212d!important;-webkit-text-fill-color:#17212d!important}
+html body .marketing-site.om17-home .om-car-showcase .om-car-showcase__primary:hover{background:#ffda82!important;border-color:#ffda82!important}
+html body .marketing-site.om17-home .om-car-showcase .om-car-showcase__secondary{background:#1b252e!important;border:1px solid #b4c1c8!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body .marketing-site.om17-home .om-car-showcase .om-car-showcase__secondary:hover{background:#32424c!important}
+.om-car-motion-toggle{position:absolute;bottom:24px;right:24px;z-index:7;background:#17212d!important;border:1px solid #a5b2bb!important;color:white!important;padding:10px 16px!important;font-size:12px!important}
+html body .om17-home .om17-section :is(p,.om17-disclaimer,.om17-case-note,.om17-contact-note p,.om17-report-row p,.om17-report-bottom,.om17-resource-card>p,.om17-pathway-copy>span),html body .om17-home .om17-trust-item small{color:#45535c!important;font-size:16px!important;line-height:1.65!important}
+html body .om17-home .om17-section :is(h3,.om17-pathway-copy b,.om17-resource-card>b,.om17-trust-item b){font-size:clamp(17px,1.4vw,21px)!important;line-height:1.25!important}
+html body .om17-home .om17-final-copy p{color:#edf2f1!important}
+html body .om17-home .om17-section :is(.om17-report-top,.om17-report-meta small,.om17-report-tag,.om17-example-label,.om17-case-step,.om17-learning-steps article>span,.om17-about-principles small,.om17-contact-link small){color:#45535c!important;font-size:13px!important}
+html body .om17-home .om17-problem-list article{grid-template-columns:1fr!important}
+html body .om17-home .om17-pathway-card{grid-template-columns:44px minmax(0,1fr)!important;border-radius:22px!important;background:#fff!important;border:1px solid #8c9b94!important}
+html body .om17-home .om17-pathway-card:not(.om17-pathway-training){background:#e6ede8!important;border-color:#213e38!important}
+html body .om17-home .om17-contact-link{grid-template-columns:30px minmax(0,1fr)!important;padding:13px 18px!important;background:#fff!important;border:1px solid #87978f!important;margin-top:9px!important}
+html body .om17-home .om17-contact-link[href^="https://wa.me"]{background:#14663e!important;color:white!important;border-color:#14663e!important}
+html body .om17-home .om17-contact-link[href^="https://wa.me"] :is(svg,small,b){color:white!important}
+html body .om17-home .om17-price-grid h3{margin-top:0!important}
+html body .om17-home .om17-service-copy a,html body .om17-home .om17-resource-card i{font-size:14px!important}
+html body .om17-home .om17-resource-card i,html body .om17-home .pdi-pathway-action{display:inline-flex!important;align-items:center!important;justify-content:center!important;border:1px solid var(--ux-border)!important;border-radius:999px!important;background:#fff!important;color:var(--ux-primary)!important;font-weight:650!important;font-size:14px!important;min-height:44px!important;padding:10px 15px!important;line-height:1.3!important}
+html body .om17-home .pdi-pathway-card :is(.pdi-pathway-detail,.pdi-pathway-title-row h3){color:#17212d!important}
+html body .om17-home .pdi-pathway-card .pdi-pathway-detail{font-size:16px!important;line-height:1.6!important}
+html body .om17-home .pdi-pathway-card{background:#fff!important;border:1px solid #87978f!important;box-shadow:none!important}
+html body .om17-home .pdi-pathway-heading p{font-size:16px!important;color:#45535c!important}
+html body .om17-home .road-story-copy p{font-size:16px!important;line-height:1.65!important}
+html body .om17-home .om17-enquiry-form :is(label,small,p){color:#45535c!important;font-size:14px!important}
+html body :is(.marketing-site,.booking-page) :is(.om17-enquiry-form input,.om17-enquiry-form select,.om17-enquiry-form textarea,.booking-fields-v2 input,.booking-fields-v2 select,.booking-fields-v2 textarea,.lux-form-field input,.lux-form-field select,.lux-form-field textarea){color:#17212d!important;background:#fff!important;border:1px solid #87978f!important;font-size:16px!important;min-height:44px!important}
+html body :is(.marketing-site,.booking-page) :is(input,textarea)::placeholder{color:#536069!important;opacity:1!important}
+html body .marketing-site.om-detail-page .marketing-hero-grid{grid-template-columns:1fr!important;gap:0!important}
+html body .marketing-site:is(.om-detail-page,.om-index-page) :is(.marketing-hero-title,.marketing-index-hero h1){font-size:clamp(38px,4.6vw,66px)!important;line-height:1.08!important;color:var(--ux-ink)!important;-webkit-text-fill-color:var(--ux-ink)!important;text-shadow:none!important;opacity:1!important;transform:none!important}
+html body .marketing-site:is(.om-detail-page,.om-index-page) :is(.marketing-hero-intro,.marketing-index-hero .marketing-hero-content>p){font-size:17px!important;line-height:1.6!important;color:var(--ux-muted)!important;-webkit-text-fill-color:var(--ux-muted)!important;max-width:75ch!important;margin-block:12px!important}
+html body .marketing-site:is(.om-detail-page,.om-index-page) :is(.marketing-hero,.marketing-index-hero){min-height:0!important;height:auto!important;overflow:visible!important;padding-top:clamp(88px,8vw,112px)!important;padding-bottom:20px!important}
+html body .marketing-site:is(.om-detail-page,.om-index-page) .marketing-page-hero-photo{width:100%!important;max-width:none!important;height:clamp(225px,31.5vw,390px)!important;min-height:0!important;max-height:none!important;margin:24px 0 0!important;border-radius:0!important;border:0!important;clip-path:none!important;opacity:1!important;transform:none!important}
+html body .marketing-site:is(.om-detail-page,.om-index-page) .marketing-page-hero-photo img{height:100%!important;object-fit:cover!important}
+html body .marketing-site .breadcrumbs{color:#45535c!important;font-size:13px!important;line-height:1.5!important}
+html body .marketing-site .breadcrumbs a{color:#45535c!important;text-decoration:underline;text-underline-offset:3px}
+.om-breadcrumb-divider{margin-inline:7px}
+html body .marketing-site:is(.om-detail-page,.om-index-page) :is(.marketing-copy>p,.marketing-check-list li,.marketing-index-card p,.related-card p,.marketing-faq-shell p,.faq-answer-v2 p,.marketing-section-heading p,.om-reference-section p,.marketing-page-bottom-cta p,.masterclass-schedule-card p){color:var(--ux-muted)!important;font-size:16px!important;line-height:1.7!important}
+html body .marketing-site:is(.om-detail-page,.om-index-page) :is(.marketing-copy h2,.marketing-section-heading h2,.marketing-faq-shell h2,.marketing-page-bottom-cta h2){font-size:clamp(27px,3.4vw,43px)!important;color:var(--ux-ink)!important;-webkit-text-fill-color:var(--ux-ink)!important}
+html body .marketing-site .marketing-page-bottom-cta{background:#e6ede8!important;color:var(--ux-ink)!important}
+html body .marketing-site .marketing-page-bottom-cta-inner{background:transparent!important;box-shadow:none!important;border:0!important}
+html body .marketing-site .om-content-toc a{border:1px solid #87978f!important;color:var(--ux-primary)!important;background:#fff!important;padding:10px 15px!important}
+html body .marketing-site .om-content-toc a:hover{background:#e6ede8!important}
+html body .marketing-site .om-information-table{font-size:15px!important;line-height:1.55!important}
+html body .marketing-site .om-information-table thead th{background:#213e38!important;color:#fff!important}
+html body .marketing-site .om-inline-links a,html body .marketing-site .om-information-table a,html body .marketing-site .privacy-page-content a{color:#175b68!important;text-decoration:underline!important;text-underline-offset:3px}
+html body .marketing-site .pdi-motion-hero{aspect-ratio:64/27!important;min-height:440px!important;height:auto!important;width:100%!important;margin-inline:0!important}
+html body .marketing-site .pdi-motion-copy{top:20%!important}
+html body .marketing-site .pdi-motion-copy h1{font-size:clamp(36px,4.55vw,66px)!important;color:#fff!important;line-height:1.08!important;letter-spacing:-.04em!important}
+html body .marketing-site .pdi-motion-copy h1 em{color:#f1c96b!important;font-style:normal!important}
+html body .marketing-site .pdi-motion-lead{font-size:16px!important;line-height:1.6!important;color:#edf1f3!important}
+html body .marketing-site .pdi-motion-primary{background:#f1c96b!important;color:#17212d!important;-webkit-text-fill-color:#17212d!important;border-color:#f1c96b!important}
+html body .marketing-site .pdi-motion-secondary{background:#17212d!important;color:white!important;-webkit-text-fill-color:white!important;border-color:#a5b2bb!important}
+html body .marketing-site .pdi-motion-course-step small{color:#dfe7ed!important;font-size:11px!important}
+html body .marketing-site .pdi-motion-course-step b{font-size:11px!important}
+html body .marketing-site .training-curriculum .training-module-title-group small{color:#45535c!important;font-size:12px!important}
+html body .marketing-site .training-module-toggle{border-radius:20px!important;min-height:56px!important}
+html body .marketing-site .lux-form-privacy,html body .marketing-site .sample-report-intro>p,html body .marketing-site .sample-report-main .om-reference-section p,html body .marketing-site .privacy-page-content p,html body .marketing-site .lux-form-intro p{font-size:16px!important;line-height:1.65!important;color:#45535c!important}
+html body :is(.marketing-site,.booking-page) .om-utility-hero img{height:clamp(180px,24vw,270px)!important;max-height:270px!important;object-fit:cover!important}
+html body .booking-page .booking-shell-v2{padding-top:100px!important;gap:24px!important}
+html body .booking-page .booking-intro-v2 h1{font-size:clamp(34px,4.5vw,61px)!important;color:var(--ux-ink)!important;line-height:1.1!important}
+html body .booking-page :is(.booking-intro-v2>p,.om-booking-information p,.booking-benefit-v2 small,.booking-privacy-v2){font-size:16px!important;line-height:1.65!important;color:var(--ux-muted)!important}
+html body .booking-page .booking-form-v2{border:1px solid #87978f!important;background:#fff!important;box-shadow:none!important}
+html body .booking-page .booking-fields-v2 label{font-size:15px!important;color:var(--ux-ink)!important}
+html body .booking-page .booking-submit-v2{min-height:48px!important}
+html body .booking-page .om-booking-information{grid-column:1/-1;padding:24px 0}
+html body :is(.marketing-site,.booking-page) .lux-footer-col :is(p,a),html body :is(.marketing-site,.booking-page) .lux-footer-brand p{font-size:14px!important;line-height:1.65!important}
+html body :is(.marketing-site,.booking-page) .lux-footer-col h3{font-size:15px!important;line-height:1.3!important}
+html body :is(.marketing-site,.booking-page) .lux-footer-admin{font-size:13px!important;border:1px solid #87978f!important}
+html body :is(.marketing-site,.booking-page) .luxury-footer :is(p,a){color:inherit}
+@media(max-width:767px){
+ html body :is(.marketing-site,.booking-page) .capsule-nav-open .capsule-nav-link{border-radius:999px!important;min-height:46px!important}
+ html body :is(.marketing-site,.booking-page) .om-mobile-tabbar .om-tab-book span{background:#213e38!important;color:white!important;min-height:32px;width:55px!important}
+ html body :is(.marketing-site,.booking-page) .om-mobile-tabbar a{color:#45535c!important;font-size:12px!important}
+ html body :is(.marketing-site,.booking-page) .om-mobile-tabbar a.is-active{color:#17212d!important}
+ html body :is(.marketing-site,.booking-page) .lux-floating-contact{position:fixed!important;bottom:calc(85px + env(safe-area-inset-bottom))!important;right:12px!important;gap:8px!important}
+ html body .marketing-site.om-editorial-home.om17-home .om-car-showcase .om-car-showcase__copy h1{font-size:clamp(32px,8.2vw,42px)!important;color:#17212d!important;-webkit-text-fill-color:#17212d!important;line-height:1.08!important}
+ html body .marketing-site.om-editorial-home.om17-home .om-car-showcase .om-car-showcase__description{font-size:16px!important;line-height:1.6!important;color:#45535c!important;-webkit-text-fill-color:#45535c!important}
+ html body .marketing-site.om-editorial-home.om17-home .om-car-showcase .om-car-showcase__primary{background:#213e38!important;color:white!important;-webkit-text-fill-color:white!important;border-color:#213e38!important}
+ html body .marketing-site.om-editorial-home.om17-home .om-car-showcase .om-car-showcase__secondary{background:#fff!important;color:#213e38!important;-webkit-text-fill-color:#213e38!important;border-color:#87978f!important}
+ html body .marketing-site.om-editorial-home.om17-home .om-car-showcase .om-car-showcase__actions a{font-size:14px!important;padding:12px 16px!important;min-height:46px!important}
+ .om-car-motion-toggle{top:12px;bottom:auto;right:12px;min-height:44px!important;font-size:11px!important;background:#fff!important;color:#213e38!important;border-color:#87978f!important}
+ .om-desktop-title-break{display:none}
+ html body .marketing-site.page-fade-in.om-detail-page .marketing-hero,html body .marketing-site.page-fade-in.om-index-page .marketing-index-hero{padding-top:64px!important;padding-bottom:8px!important}
+ html body .marketing-site.page-fade-in.om-detail-page .marketing-hero .marketing-page-hero-photo,html body .marketing-site.page-fade-in.om-index-page .marketing-index-hero .marketing-page-hero-photo{height:clamp(157.5px,48.75vw,273.75px)!important;margin:0!important;border-radius:0!important}
+ html body .marketing-site.page-fade-in.om-detail-page .marketing-hero .marketing-hero-content,html body .marketing-site.page-fade-in.om-index-page .marketing-index-hero .marketing-hero-content{padding:16px 16px 12px!important;animation:none!important}
+ html body .marketing-site.page-fade-in.om-detail-page .marketing-hero .marketing-hero-title,html body .marketing-site.page-fade-in.om-index-page .marketing-index-hero h1{font-size:clamp(29px,7.5vw,40px)!important;line-height:1.1!important}
+ html body .marketing-site.page-fade-in.om-detail-page .marketing-hero .marketing-hero-intro,html body .marketing-site.page-fade-in.om-index-page .marketing-index-hero .marketing-hero-content>p{font-size:16px!important;line-height:1.55!important;color:#45535c!important}
+ html body .marketing-site.page-fade-in.om-detail-page .marketing-hero .marketing-hero-actions .button-bright,html body .marketing-site.page-fade-in.om-index-page .marketing-index-hero .marketing-hero-actions .button-bright{background:#213e38!important;color:#fff!important;border-color:#213e38!important;-webkit-text-fill-color:#fff!important}
+ html body .marketing-site.om-detail-page .marketing-hero-actions .button-glass{display:inline-flex!important}
+ html body .marketing-site.om-detail-page .marketing-hero-actions{max-width:none!important;align-items:flex-start!important;flex-direction:row!important}
+ html body .marketing-site.om-detail-page .breadcrumbs a{font-size:12px!important}
+ html body .marketing-site .om-mobile-masterclass-image{height:calc(64px + min(46.5vw,240px))!important;border-radius:0!important}
+ html body .marketing-site.om-detail-page .pdi-motion-hero{aspect-ratio:auto!important;height:auto!important;min-height:0!important;contain:none!important;padding:0!important;background:#f6f7f5!important;color:#17212d!important}
+ html body .marketing-site.om-detail-page .pdi-motion-copy{position:relative!important;inset:auto!important;width:100%!important;padding:20px 16px!important;max-width:none!important}
+ html body .marketing-site.om-detail-page .pdi-motion-copy h1,html body .marketing-site.om-detail-page .pdi-motion-copy h1 em{font-size:clamp(31px,8vw,42px)!important;color:#17212d!important;line-height:1.08!important;font-style:normal!important;text-shadow:none!important}
+ html body .marketing-site.om-detail-page .pdi-motion-lead{color:#45535c!important;font-size:16px!important;line-height:1.6!important}
+ html body .marketing-site .pdi-motion-primary{background:#213e38!important;border-color:#213e38!important;color:white!important;-webkit-text-fill-color:white!important}
+ html body .marketing-site .pdi-motion-secondary{background:white!important;border-color:#87978f!important;color:#213e38!important;-webkit-text-fill-color:#213e38!important}
+ html body .marketing-site.om-detail-page .pdi-motion-course-rail{display:none!important}
+ html body .om17-home .om17-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html body .om17-home .om17-service-copy p,html body .om17-home .om17-resource-card>p{font-size:14px!important;line-height:1.55!important}
+ html body .om17-home .om17-service-copy a{font-size:13px!important;padding:10px 11px!important;width:100%!important;min-height:44px!important}
+ html body .om17-home .om17-section :is(p,.om17-disclaimer,.om17-case-note){font-size:16px!important}
+ html body .om17-home .om17-service-copy p{font-size:14px!important}
+ html body .marketing-site.om-detail-page .related-card-grid,html body .marketing-site.om-index-page .marketing-index-grid{grid-template-columns:1fr!important}
+ html body .marketing-site .om-information-table{font-size:14px!important}
+ html body .booking-page .booking-shell-v2{padding-top:76px!important;gap:16px!important}
+ html body .booking-page .om-booking-information{padding:10px 0!important}
+ html body .booking-page .om-booking-hero{margin:0!important}
+ html body :is(.marketing-site,.booking-page) .om-utility-hero img{height:clamp(150px,45vw,210px)!important;max-height:210px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body :is(.marketing-site,.booking-page) *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ html body .marketing-site .om-car-showcase__car--outgoing{display:none!important}
+}

@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+
 
 type HeroCar = {
   id: string;
@@ -33,18 +33,21 @@ const cars: HeroCar[] = [
 
 export function HomeHero() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => { const media = window.matchMedia("(prefers-reduced-motion: reduce)"); const update = () => setPaused(media.matches); update(); media.addEventListener("change", update); return () => media.removeEventListener("change", update); }, []);
   const [outgoingIndex, setOutgoingIndex] = useState<number | null>(null);
   const car = cars[activeIndex];
   const heroStyle = { "--car-color": car.color, "--car-glow": car.glow } as CSSProperties;
 
   useEffect(() => {
+    if (paused) return;
     // Two seconds to enter, then two seconds at rest before the next car arrives.
     const timer = window.setTimeout(() => {
       setOutgoingIndex(activeIndex);
       setActiveIndex((current) => (current + 1) % cars.length);
     }, 4000);
     return () => window.clearTimeout(timer);
-  }, [activeIndex]);
+  }, [activeIndex, paused]);
 
   useEffect(() => {
     if (outgoingIndex === null) return;
@@ -59,7 +62,7 @@ export function HomeHero() {
     image.fetchPriority = "low";
     image.src = nextCar.image;
     void image.decode().catch(() => undefined);
-  }, [activeIndex]);
+  }, [activeIndex, paused]);
 
   return (
     <section className="lux-car-image-hero lux-synchronized-hero om-car-showcase" aria-label="OMCAR car inspection hero" style={heroStyle}>
@@ -94,15 +97,12 @@ export function HomeHero() {
           <span className="om-car-showcase__platform-center" />
         </div>
         <div className="om-car-showcase__copy">
-          <p className="om-car-showcase__eyebrow"><span /> OMCAR CAR INSPECTION</p>
-          <p className="om-car-showcase__kicker">CONFIDENCE STARTS BEFORE THE DRIVE</p>
-          <h1><span className="om-desktop-home-title">SEE BEYOND<br /><em>THE SURFACE.</em></span><span className="om-mobile-home-title">Car inspection in Bengaluru</span></h1>
-          <p className="om-car-showcase__description">Expert-led car inspections. Clear evidence. Better-informed decisions before you buy or accept delivery.</p>
+          <h1>Know your car<br className="om-desktop-title-break" /> before you buy.</h1>
+          <p className="om-car-showcase__description">New and used car inspections in Bengaluru, with detailed photographic reports.</p>
           <div className="om-car-showcase__actions">
-            <Link href="/book-inspection" className="om-car-showcase__primary">Book an Inspection <ArrowRight size={16} /></Link>
-            <Link href="/services/used-car-inspection" className="om-car-showcase__secondary">Explore Our Services</Link>
+            <Link href="/book-inspection" className="om-car-showcase__primary">Book an Inspection </Link>
+            <Link href="/services" className="om-car-showcase__secondary">View Services</Link>
           </div>
-          <p className="om-car-showcase__proof"><CheckCircle2 size={14} /> EVIDENCE-LED CHECKS <span /> CLEAR REPORTING</p>
         </div>
         {outgoingIndex !== null && (
           <img
@@ -120,12 +120,7 @@ export function HomeHero() {
           alt={car.name}
           fetchPriority="high"
         />
-        <div className="om-car-showcase__vehicle-label" aria-live="off">
-          <span>FEATURED CAR</span>
-          <strong>{cars[outgoingIndex ?? activeIndex].name}</strong>
-          <i>{String((outgoingIndex ?? activeIndex) + 1).padStart(2, "0")} <b>/</b> {cars.length}</i>
-        </div>
-        <div className="om-car-showcase__progress" aria-hidden="true"><span key={car.id} /></div>
+        <button className="om-car-motion-toggle" type="button" onClick={() => setPaused(value => !value)}>{paused ? "Play animation" : "Pause animation"}</button><div className="om-car-showcase__progress" aria-hidden="true"><span key={car.id} /></div>
       </div>
     </section>
   );

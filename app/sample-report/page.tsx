@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Camera, CheckCircle2, ClipboardCheck, FileText, ShieldCheck } from "lucide-react";
+import { Camera, CheckCircle2, ClipboardCheck, FileText, ShieldCheck } from "lucide-react";
 import { SiteNavigation } from "@/components/site-navigation";
 import { SiteFooter } from "@/components/site-footer";
 
@@ -17,12 +17,11 @@ export default function SampleReportPage() {
     <SiteNavigation />
     <main className="sample-report-main">
       <section className="sample-report-intro">
-        <p className="om-home-eyebrow"><span /> REPORT FORMAT PREVIEW</p>
-        <h1>See how an inspection report should explain its findings.</h1>
+        <h1>Sample Car Inspection Report</h1>
         <p>This is an illustrative layout showing the type of information a structured car report can contain. It is not a real inspection, customer record, score or claim about an inspected car.</p>
         <div className="sample-report-actions">
-          <Link href="/book-inspection" className="om-home-button om-home-button-primary">Request a car inspection <ArrowRight size={16}/></Link>
-          <Link href="/masterclass" className="om-home-button om-home-button-secondary">Learn how to inspect <ArrowRight size={16}/></Link>
+          <Link href="/book-inspection" className="om-home-button om-home-button-primary">Book an Inspection </Link>
+          <Link href="/masterclass" className="om-home-button om-home-button-secondary">View PDI Training </Link>
         </div>
       </section>
 
@@ -63,7 +62,7 @@ export default function SampleReportPage() {
       <section className="sample-report-bottom-cta">
         <CheckCircle2 size={22}/>
         <div><h2>Need a real inspection report?</h2><p>Share the car details and location. The team will confirm scope, availability and pricing before the appointment is final.</p></div>
-        <Link href="/book-inspection" className="om-home-button om-home-button-primary">Request inspection <ArrowRight size={16}/></Link>
+        <Link href="/book-inspection" className="om-home-button om-home-button-primary">Request inspection </Link>
       </section>
     </main>
     <SiteFooter />

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowUpRight, ArrowDown } from "lucide-react";
 
 const courseSteps = [
   ["01", "IDENTITY", "Vehicle & records"],
@@ -17,11 +16,11 @@ export function PdiTrainingHeroAnimation() {
 
       <div className="pdi-motion-copy">
         
-        <h1 id="pdi-motion-heading">SIX-DAY PDI<br /><em>TRAINING COURSE</em></h1>
+        <h1 id="pdi-motion-heading">Six-day PDI<br /><em>training course</em></h1>
         <p className="pdi-motion-lead">Learn to assess a vehicle methodically, capture the evidence and explain every finding with clarity.</p>
         <div className="pdi-motion-actions">
-          <Link href="/book-masterclass" className="pdi-motion-primary">Enquire about training <ArrowUpRight size={16} /></Link>
-          <a href="#masterclass-schedule-heading" className="pdi-motion-secondary">Explore the six-day course <ArrowDown size={14} /></a>
+          <Link href="/book-masterclass" className="pdi-motion-primary">Enquire About Training </Link>
+          <a href="#masterclass-schedule-heading" className="pdi-motion-secondary">View Course Details </a>
         </div>
       </div>
 
@@ -69,3 +68,4 @@ export function PdiTrainingHeroAnimation() {
     </section>
   );
 }
+

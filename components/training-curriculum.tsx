@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { ArrowRight, BookOpenCheck, ChevronDown, CheckCircle2 } from "lucide-react";
+import { ChevronDown, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -72,7 +72,6 @@ export function TrainingCurriculum() {
       <div className="training-curriculum-inner">
         <AnimatedContent className="training-curriculum-intro" distance={38} duration={0.9} blur={3} wipe="left" threshold={0.18}>
           <div>
-            <p className="training-curriculum-kicker"><BookOpenCheck size={15} /> THE LEARNING ROADMAP</p>
             <h2 id="training-curriculum-heading">17 practical modules. One repeatable inspection method.</h2>
           </div>
           <div className="training-curriculum-explainer">
@@ -111,9 +110,10 @@ export function TrainingCurriculum() {
         <div className="training-roadmap-note">
           <span>REALISTIC EXPECTATIONS</span>
           <p>Training can build a foundation for more confident practice; it cannot guarantee employment, customers, certification or earnings. Independent work also requires suitable competence, permissions, equipment, insurance and compliance with local requirements.</p>
-          <Link href="/book-masterclass">Ask about the current training batch <ArrowRight size={15} /></Link>
+          <Link href="/book-masterclass">Ask about the current training batch </Link>
         </div>
       </div>
     </section>
   );
 }
+

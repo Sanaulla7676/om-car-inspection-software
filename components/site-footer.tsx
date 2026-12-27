@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ShieldCheck, ArrowUpRight } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 
 export function SiteFooter() {
   return (
@@ -10,15 +10,15 @@ export function SiteFooter() {
             <img className="lux-footer-logo-img" src="https://d2ol7oe51mr4n9.cloudfront.net/user_35mtirXTBJzeOp1GtU8b1ixSM0D/a526dc36-b0a0-4787-bbc3-bed064b316c1.png" alt="OMCAR Inspection" width={150} height={58} loading="lazy" decoding="async" />
           </Link>
           <p>Professional car inspection, structured valuation and evidence-led reporting for clearer decisions.</p>
-          <Link className="lux-footer-admin" href="/login"><ShieldCheck size={15} /> Team sign-in <ArrowUpRight size={13} /></Link>
+          <Link className="lux-footer-admin" href="/login"><ShieldCheck size={15} /> Team sign-in </Link>
         </div>
         <div className="lux-footer-col">
           <h3>INSPECTION SERVICES</h3>
           <Link href="/services/new-car-pdi">New Car PDI</Link>
           <Link href="/services/used-car-inspection">Pre-Owned Car Inspection</Link>
-          <Link href="/#valuation-reports">Car valuation</Link>
+          <Link href="/services/car-condition-assessment">Car valuation</Link>
           <Link href="/services/inspection-report">Reports & documentation</Link>
-          <Link href="/services">Explore all services <ArrowRight size={13} /></Link>
+          <Link href="/services">View all services </Link>
         </div>
         <div className="lux-footer-col">
           <h3>RESOURCES</h3>
@@ -32,14 +32,15 @@ export function SiteFooter() {
           <h3>CONTACT</h3>
           <p>Choose a service or ask the team about scope, timing and available booking options.</p>
           <p className="lux-footer-phone">Call: <a href="tel:+918880339999">8880339999</a></p>
-          <Link className="lux-footer-contact-cta" href="/book-inspection">Request an inspection <ArrowRight size={14} /></Link>
+          <Link className="lux-footer-contact-cta" href="/book-inspection">Request an inspection </Link>
         </div>
       </div>
       <div className="lux-footer-bottom">
         <span>© {new Date().getFullYear()} OMCAR Car Inspection</span>
         
-        <Link href="/privacy">Privacy & terms <ArrowUpRight size={12} /></Link>
+        <Link href="/privacy">Privacy & terms </Link>
       </div>
     </footer>
   );
 }
+
