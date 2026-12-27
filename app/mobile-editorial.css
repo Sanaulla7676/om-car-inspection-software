@@ -128,3 +128,61 @@
 .booking-page .om-reference-section h2{font-size:22px}
 .booking-page .om-reference-section p{font-size:14px;color:inherit}
 @media(max-width:767px){.booking-page .om-booking-hero{margin:0 -16px 5px;width:calc(100% + 32px);border-radius:0 0 22px 22px}.booking-page .om-booking-hero img{height:clamp(200px,65vw,300px);object-fit:cover}.booking-page #booking-form{scroll-margin-top:85px}}
+
+/* The legacy marketing theme uses high-specificity !important overrides.
+   Keep these breakpoint-only selectors stronger so the mobile layout is not
+   turned back into the original full-screen desktop-style hero. */
+@media(max-width:767px){
+ html body .marketing-site.page-fade-in.om-detail-page,
+ html body .marketing-site.page-fade-in.om-index-page,
+ html body .marketing-site.om-editorial-home.om17-home,
+ html body .booking-page.page-fade-in{background:#f3f5f4!important;color:#17262c!important}
+ html body .marketing-site.page-fade-in .site-header-v2.luxury-header,
+ html body .marketing-site.om-editorial-home.om17-home .site-header-v2.luxury-header,
+ html body .booking-page.page-fade-in .site-header-v2.luxury-header{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;max-width:100%!important;margin:0!important;min-height:64px!important;height:64px!important;border-radius:0!important;background:rgba(248,250,249,.98)!important;background-image:none!important;border-bottom:1px solid #dce3e1!important;box-shadow:none!important;transform:none!important;isolation:isolate;z-index:1400!important}
+ html body .marketing-site.page-fade-in .site-header-v2.luxury-header::before,
+ html body .marketing-site.om17-home .site-header-v2.luxury-header::before,
+ html body .booking-page .site-header-v2.luxury-header::before{content:none!important;display:none!important}
+ html body .marketing-site.page-fade-in .lux-header-actions .lux-header-login,
+ html body .marketing-site.om17-home .lux-header-actions .lux-header-login,
+ html body .booking-page .lux-header-actions .lux-header-login{display:none!important}
+ html body .marketing-site.page-fade-in .site-header-v2.luxury-header .luxury-capsule-nav.capsule-nav-open,
+ html body .marketing-site.om17-home .site-header-v2.luxury-header .luxury-capsule-nav.capsule-nav-open,
+ html body .booking-page .site-header-v2.luxury-header .luxury-capsule-nav.capsule-nav-open{position:fixed!important;top:70px!important;left:12px!important;right:12px!important;width:auto!important;padding:12px!important;background:#fff!important;z-index:1401!important;box-shadow:0 15px 45px #17262c26!important}
+ html body .marketing-site.page-fade-in.om-detail-page .marketing-hero,
+ html body .marketing-site.page-fade-in.om-index-page .marketing-index-hero{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;position:relative!important;height:auto!important;max-height:none!important;min-height:0!important;max-width:none!important;width:100%!important;padding:64px 0 0!important;margin:0!important;background:#f3f5f4!important;background-image:none!important;color:#17262c!important;overflow:visible!important;isolation:isolate}
+ html body .marketing-site.page-fade-in.om-detail-page .marketing-hero::before,
+ html body .marketing-site.page-fade-in.om-detail-page .marketing-hero::after,
+ html body .marketing-site.page-fade-in.om-index-page .marketing-index-hero::before,
+ html body .marketing-site.page-fade-in.om-index-page .marketing-index-hero::after{content:none!important;display:none!important}
+ html body .marketing-site.page-fade-in.om-detail-page .marketing-hero .marketing-page-hero-photo,
+ html body .marketing-site.page-fade-in.om-index-page .marketing-index-hero .marketing-page-hero-photo{order:-1!important;position:relative!important;inset:auto!important;margin:0!important;padding:0!important;transform:none!important;width:100%!important;height:clamp(220px,64vw,365px)!important;min-height:0!important;max-height:none!important;max-width:none!important;aspect-ratio:auto!important;border-radius:0 0 23px 23px!important;background:#dde4df!important;opacity:1!important;clip-path:none!important;overflow:hidden!important;z-index:1!important;flex:none!important}
+ html body .marketing-site.page-fade-in.om-detail-page .marketing-hero .marketing-page-hero-photo img,
+ html body .marketing-site.page-fade-in.om-index-page .marketing-index-hero .marketing-page-hero-photo img{position:static!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;opacity:1!important;filter:none!important;transform:none!important}
+ html body .marketing-site.page-fade-in.om-detail-page .marketing-page-hero-photo::before,
+ html body .marketing-site.page-fade-in.om-detail-page .marketing-page-hero-photo::after,
+ html body .marketing-site.page-fade-in.om-index-page .marketing-page-hero-photo::before,
+ html body .marketing-site.page-fade-in.om-index-page .marketing-page-hero-photo::after{content:none!important;display:none!important}
+ html body .marketing-site.page-fade-in.om-detail-page .marketing-hero .marketing-hero-content,
+ html body .marketing-site.page-fade-in.om-index-page .marketing-index-hero .marketing-hero-content{order:0!important;position:relative!important;inset:auto!important;max-width:none!important;width:100%!important;min-height:0!important;height:auto!important;padding:20px 16px 14px!important;margin:0!important;color:#17262c!important;background:transparent!important;transform:none!important;z-index:2!important}
+ html body .marketing-site.page-fade-in.om-detail-page .marketing-hero .marketing-hero-title,
+ html body .marketing-site.page-fade-in.om-index-page .marketing-index-hero h1{font-family:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;color:#17262c!important;-webkit-text-fill-color:#17262c!important;font-weight:730!important;font-size:clamp(30px,8vw,43px)!important;line-height:1.05!important;letter-spacing:-.045em!important;max-width:100%!important;text-shadow:none!important;text-transform:none!important;margin:6px 0 12px!important}
+ html body .marketing-site.page-fade-in.om-index-page .marketing-index-hero h1 span{color:#60786b!important;-webkit-text-fill-color:#60786b!important}
+ html body .marketing-site.page-fade-in.om-detail-page .marketing-hero .marketing-hero-intro,
+ html body .marketing-site.page-fade-in.om-index-page .marketing-index-hero .marketing-hero-content>p{font-family:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;color:#51645d!important;-webkit-text-fill-color:#51645d!important;font-size:14px!important;line-height:1.6!important;text-shadow:none!important;margin:0!important}
+ html body .marketing-site.page-fade-in.om-detail-page .marketing-hero .breadcrumbs{margin:0 0 8px!important}
+ html body .marketing-site.page-fade-in.om-detail-page .marketing-hero .breadcrumbs a{color:#51645d!important;font-size:11px!important}
+ html body .marketing-site.page-fade-in.om-detail-page .marketing-hero .marketing-hero-actions,
+ html body .marketing-site.page-fade-in.om-index-page .marketing-index-hero .marketing-hero-actions{margin:16px 0 0!important}
+ html body .marketing-site.page-fade-in.om-detail-page .marketing-hero .marketing-hero-actions .button-bright,
+ html body .marketing-site.page-fade-in.om-index-page .marketing-index-hero .marketing-hero-actions .button-bright{min-height:46px!important;padding:12px 18px!important;font-size:14px!important;border-radius:999px!important;color:white!important;background:#253d3d!important;border-color:#253d3d!important}
+ html body .marketing-site.page-fade-in.om-detail-page .marketing-hero .marketing-hero-meta{display:none!important}
+ html body .marketing-site.page-fade-in.om-detail-page .marketing-main-section,
+ html body .marketing-site.page-fade-in.om-index-page .marketing-main-section{background:#f3f5f4!important;min-height:0!important;height:auto!important}
+ html body .marketing-site.page-fade-in.om-detail-page :is(h2,h3,p,a,button,input,select,textarea),
+ html body .marketing-site.page-fade-in.om-index-page :is(h2,h3,p,a,button,input,select,textarea),
+ html body .marketing-site.om17-home :is(h1,h2,h3,p,a,button,input,select,textarea){font-family:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+ html body .marketing-site.om-editorial-home.om17-home .om-car-showcase{padding-top:64px!important;min-height:0!important}
+}
+/* On compact mobile displays, both contact and tab controls remain reachable. */
+@media(max-width:767px){html body .om-mobile-tabbar{z-index:1399!important}html body .marketing-site .lux-floating-contact,html body .booking-page .lux-floating-contact{z-index:1398!important}}
